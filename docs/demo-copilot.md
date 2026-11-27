@@ -54,5 +54,6 @@ After each approval, open `docs/sdlc-status.md` (approver and date filled in) an
 | `atlassian` MCP shows an error | Restart the server from the MCP list and sign in again. The agents record the limitation and continue. |
 | Confluence returns 404 | Expected on a site without Confluence; use `docs/confluence-pages.md`. |
 | Agents or prompt not listed | Reload the window; check Copilot Chat is up to date and the workspace root is `agentic-sdlc-doc-sync`. |
+| Chat says a pre-tool hook error blocks all tools | Run `npm run hooks:off`, reload the window, and continue (hooks are optional); `npm run hooks:on` re-enables them. Send the error text from Output, Copilot Chat Hooks. |
 | A hook blocks a legitimate command | Say so to the audience; the reason is shown. Hooks are fail-open for malformed input only. |
 | Playwright cannot launch | `npx playwright install chromium`. |

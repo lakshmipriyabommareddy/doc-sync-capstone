@@ -29,7 +29,9 @@
     "sync:cursor": "node scripts/sync-cursor-agents.mjs",
     "demo:reset": "node scripts/demo-reset.mjs --ticket=SUP-1",
     "demo:restore": "node scripts/demo-reset.mjs --restore",
-    "demo:reset:cursor": "node scripts/demo-reset.mjs --ticket=SUP-31"
+    "demo:reset:cursor": "node scripts/demo-reset.mjs --ticket=SUP-31",
+    "hooks:off": "node scripts/hooks-toggle.mjs off",
+    "hooks:on": "node scripts/hooks-toggle.mjs on"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0"

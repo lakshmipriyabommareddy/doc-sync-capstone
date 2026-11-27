@@ -2,16 +2,40 @@
   "version": 1,
   "hooks": {
     "sessionStart": [
-      { "type": "command", "bash": "node scripts/hooks/sdlc-hook.mjs sessionStart", "powershell": "node scripts/hooks/sdlc-hook.mjs sessionStart", "timeoutSec": 10 }
+      {
+        "type": "command",
+        "bash": "node scripts/hooks/sdlc-hook.mjs sessionStart 2>/dev/null || echo '{}'",
+        "powershell": "try { node scripts/hooks/sdlc-hook.mjs sessionStart } catch { Write-Output '{}' }; exit 0",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
     ],
     "subagentStart": [
-      { "type": "command", "bash": "node scripts/hooks/sdlc-hook.mjs subagentStart", "powershell": "node scripts/hooks/sdlc-hook.mjs subagentStart", "timeoutSec": 10 }
+      {
+        "type": "command",
+        "bash": "node scripts/hooks/sdlc-hook.mjs subagentStart 2>/dev/null || echo '{}'",
+        "powershell": "try { node scripts/hooks/sdlc-hook.mjs subagentStart } catch { Write-Output '{}' }; exit 0",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
     ],
     "preToolUse": [
-      { "type": "command", "bash": "node scripts/hooks/sdlc-hook.mjs preToolUse", "powershell": "node scripts/hooks/sdlc-hook.mjs preToolUse", "timeoutSec": 10 }
+      {
+        "type": "command",
+        "bash": "node scripts/hooks/sdlc-hook.mjs preToolUse 2>/dev/null || echo '{}'",
+        "powershell": "try { node scripts/hooks/sdlc-hook.mjs preToolUse } catch { Write-Output '{}' }; exit 0",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
     ],
     "postToolUse": [
-      { "type": "command", "bash": "node scripts/hooks/sdlc-hook.mjs postToolUse", "powershell": "node scripts/hooks/sdlc-hook.mjs postToolUse", "timeoutSec": 10 }
+      {
+        "type": "command",
+        "bash": "node scripts/hooks/sdlc-hook.mjs postToolUse 2>/dev/null || echo '{}'",
+        "powershell": "try { node scripts/hooks/sdlc-hook.mjs postToolUse } catch { Write-Output '{}' }; exit 0",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
     ]
   }
 }
