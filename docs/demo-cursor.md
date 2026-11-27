@@ -1,6 +1,6 @@
 # Demo 2: Cursor
 
-Epic: **SUP-10** (sub-tasks SUP-11 to SUP-25). Same flow and the same human gates as the Copilot demo, driven by Cursor rules, commands and subagents. About 35 to 45 minutes.
+Epic: **SUP-31** (sub-tasks SUP-32 to SUP-45). Same flow and the same human gates as the Copilot demo, driven by Cursor rules, commands and subagents. About 35 to 45 minutes.
 
 ## Before the demo (10 minutes, once)
 
@@ -9,7 +9,7 @@ Epic: **SUP-10** (sub-tasks SUP-11 to SUP-25). Same flow and the same human gate
 3. File, Open Folder: `agentic-sdlc-doc-sync`.
 4. `npm test` must show 40 pass.
 5. Cursor Settings, Tools and MCP: the project file `.cursor/mcp.json` lists `atlassian` and `github`. Enable both. `atlassian` signs in through the browser. For `github`, create a fine-grained personal access token (repository contents, pull requests: read and write) and expose it as the environment variable `GITHUB_PAT` before starting Cursor. Never paste the token into chat or a file.
-6. `npm run demo:reset:cursor` (gates mapped to SUP-10 sub-tasks), then `git checkout -b demo/cursor`.
+6. `npm run demo:reset:cursor` (gates mapped to SUP-31 sub-tasks), then `git checkout -b demo/cursor`.
 7. Open Agent chat. The always-on rule `.cursor/rules/sdlc.mdc` and the 11 subagents in `.cursor/agents/` are picked up from the project.
 
 ## The live enhancement (step 5)
@@ -21,7 +21,7 @@ Same as the Copilot demo: "Not Found summary badge" in the console header, with 
 In Agent chat type:
 
 ```text
-/run-sdlc SUP-10
+/run-sdlc SUP-31
 ```
 
 | # | You say / do | Assistant (subagent) | What to show | Human review |

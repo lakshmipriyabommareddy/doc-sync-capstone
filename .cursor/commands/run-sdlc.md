@@ -1,4 +1,4 @@
-Run the Automated Documentation Sync SDLC for the Jira ticket I give you after this command (default: SUP-10).
+Run the Automated Documentation Sync SDLC for the Jira ticket I give you after this command (default: SUP-31).
 
 1. Read the ticket and its sub-tasks with the Atlassian MCP tools.
 2. Read `docs/sdlc-status.md` and resume at the first step that is not approved.

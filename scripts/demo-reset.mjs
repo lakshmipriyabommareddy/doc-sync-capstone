@@ -10,12 +10,12 @@ const STEP_DOCS = ['analysis', 'requirements', 'architecture', 'design-review', 
 
 const TICKETS = {
   'SUP-1': ['SUP-1', 'SUP-26', 'SUP-26', 'SUP-1', 'SUP-2 to SUP-6, SUP-8', 'SUP-27', 'SUP-7, SUP-8', 'SUP-29'],
-  'SUP-10': ['SUP-11', 'SUP-12', 'SUP-13', 'SUP-14', 'SUP-15, SUP-16, SUP-20', 'SUP-17', 'SUP-21, SUP-19, SUP-22', 'SUP-23'],
+  'SUP-31': ['SUP-32', 'SUP-33', 'SUP-34', 'SUP-35', 'SUP-36, SUP-37, SUP-41', 'SUP-38', 'SUP-42, SUP-40, SUP-43', 'SUP-44'],
 };
 const ticketArg = process.argv.find((a) => a.startsWith('--ticket='))?.slice('--ticket='.length) ?? 'SUP-1';
 const jira = TICKETS[ticketArg];
 if (!jira) {
-  process.stderr.write(`Unknown ticket ${ticketArg}. Use --ticket=SUP-1 (Copilot) or --ticket=SUP-10 (Cursor).\n`);
+  process.stderr.write(`Unknown ticket ${ticketArg}. Use --ticket=SUP-1 (Copilot) or --ticket=SUP-31 (Cursor).\n`);
   process.exit(1);
 }
 const STEPS = [

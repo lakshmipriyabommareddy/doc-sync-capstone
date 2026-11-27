@@ -29,7 +29,7 @@
     "sync:cursor": "node scripts/sync-cursor-agents.mjs",
     "demo:reset": "node scripts/demo-reset.mjs --ticket=SUP-1",
     "demo:restore": "node scripts/demo-reset.mjs --restore",
-    "demo:reset:cursor": "node scripts/demo-reset.mjs --ticket=SUP-10"
+    "demo:reset:cursor": "node scripts/demo-reset.mjs --ticket=SUP-31"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0"

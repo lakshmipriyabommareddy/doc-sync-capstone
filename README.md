@@ -51,5 +51,5 @@ See `docs/design-review.md` (D1-D10) and `docs/review-report.md` (F1-F6). Known 
 
 - `docs/demo-copilot.md`: GitHub Copilot (VS Code) demo script.
 - `docs/demo-cursor.md`: Cursor demo script (`.cursor/` holds the rule, commands, MCP file and subagents).
-- Copilot demo runs on Jira **SUP-1**, Cursor demo on **SUP-10**. `npm run demo:reset` (Copilot) or `npm run demo:reset:cursor` archives the step documents and resets the gates; `npm run demo:restore` brings them back.
+- Copilot demo runs on Jira **SUP-1**, Cursor demo on **SUP-31**. `npm run demo:reset` (Copilot) or `npm run demo:reset:cursor` archives the step documents and resets the gates; `npm run demo:restore` brings them back.
 - `npm run sync:cursor` regenerates `.cursor/agents/` from `.github/agents/`.
