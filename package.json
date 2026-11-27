@@ -25,7 +25,10 @@
     "test:e2e": "playwright test --config e2e/playwright.config.js",
     "build": "node scripts/build.mjs",
     "deploy:local": "node scripts/deploy-local.mjs",
-    "stop:local": "node scripts/stop-local.mjs"
+    "stop:local": "node scripts/stop-local.mjs",
+    "sync:cursor": "node scripts/sync-cursor-agents.mjs",
+    "demo:reset": "node scripts/demo-reset.mjs",
+    "demo:restore": "node scripts/demo-reset.mjs --restore"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0"

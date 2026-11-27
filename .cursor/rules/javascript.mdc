@@ -1,0 +1,10 @@
+---
+description: JavaScript conventions for src, web, scripts, tests
+globs: src/**/*.js,web/**/*.js,scripts/**/*.mjs,test/**/*.js,e2e/**/*.js
+alwaysApply: false
+---
+- ES modules, Node standard library only.
+- Throw `SyncError` for expected failures; never include file content in a message.
+- Resolve paths with `resolveWithinRoot`; write files atomically.
+- In `web/` use `textContent`, never `innerHTML`.
+- Test first (`node:test`); each security decision D-n needs a test that fails without the control.

@@ -1,0 +1,15 @@
+---
+description: Agentic SDLC rules and human gates for the Documentation Sync project
+alwaysApply: true
+---
+# Agentic SDLC (Cursor)
+
+Follow `.github/copilot-instructions.md`; it applies to Cursor as well. In short:
+
+1. The SDLC has 8 steps (requirements, architecture, design review, plan, implementation, review, verify, pull request). The roles are the subagents in `.cursor/agents/` (generated from `.github/agents/` with `npm run sync:cursor`).
+2. After every step stop, show the artefact, and ask the person to approve. Write the approval, approver name and date to `docs/sdlc-status.md` only after the person says so. Never approve for them.
+3. Use the Atlassian MCP for Jira (read the story, comment, transition) and the GitHub MCP for pull requests and review comments. If a server is unavailable or returns an error, say so and record the limitation.
+4. No Python. Node.js standard library only. Never print or commit a secret.
+5. Cursor has no equivalent of the Copilot hooks here, so apply the same guards yourself: no credentials in commands, no force pushes, and do not edit `.github/hooks/` or `scripts/hooks/` during a run.
+6. Report real command output (`npm test`, `npm run test:e2e`, `npm run build`); never state a result you did not observe.
+7. Skills named in the agent definitions live in `.github/skills/<name>/SKILL.md`; read the relevant one before starting a step.

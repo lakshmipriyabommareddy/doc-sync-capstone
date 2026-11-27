@@ -1,0 +1,1 @@
+I approve the SDLC step I name after this command, with my name. Record the status `approved`, my name and today's date in `docs/sdlc-status.md`, add a Jira comment on the matching sub-task through the Atlassian MCP, and then start the next step.

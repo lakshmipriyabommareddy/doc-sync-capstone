@@ -46,3 +46,10 @@ npm run stop:local
 ## Security notes
 
 See `docs/design-review.md` (D1-D10) and `docs/review-report.md` (F1-F6). Known limitations are in `docs/pull-request.md`.
+
+## Demos
+
+- `docs/demo-copilot.md`: GitHub Copilot (VS Code) demo script.
+- `docs/demo-cursor.md`: Cursor demo script (`.cursor/` holds the rule, commands, MCP file and subagents).
+- `npm run demo:reset` archives the step documents and resets the gates; `npm run demo:restore` brings them back.
+- `npm run sync:cursor` regenerates `.cursor/agents/` from `.github/agents/`.
