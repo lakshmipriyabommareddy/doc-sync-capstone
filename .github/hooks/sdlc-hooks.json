@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "type": "command", "bash": "node scripts/hooks/sdlc-hook.mjs sessionStart", "powershell": "node scripts/hooks/sdlc-hook.mjs sessionStart", "timeoutSec": 10 }
+    ],
+    "subagentStart": [
+      { "type": "command", "bash": "node scripts/hooks/sdlc-hook.mjs subagentStart", "powershell": "node scripts/hooks/sdlc-hook.mjs subagentStart", "timeoutSec": 10 }
+    ],
+    "preToolUse": [
+      { "type": "command", "bash": "node scripts/hooks/sdlc-hook.mjs preToolUse", "powershell": "node scripts/hooks/sdlc-hook.mjs preToolUse", "timeoutSec": 10 }
+    ],
+    "postToolUse": [
+      { "type": "command", "bash": "node scripts/hooks/sdlc-hook.mjs postToolUse", "powershell": "node scripts/hooks/sdlc-hook.mjs postToolUse", "timeoutSec": 10 }
+    ]
+  }
+}

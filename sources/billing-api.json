@@ -1,0 +1,18 @@
+{
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/invoices",
+      "summary": "List invoices for the authenticated billing account",
+      "auth": "Bearer token required",
+      "owner": "billing-team"
+    },
+    {
+      "method": "POST",
+      "path": "/invoices",
+      "summary": "Create an invoice",
+      "auth": "Bearer token required",
+      "owner": null
+    }
+  ]
+}

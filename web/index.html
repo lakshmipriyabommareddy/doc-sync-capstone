@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentation Sync Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Documentation Sync Console</h1>
+        <p class="muted">Billing API reference generated from <code>sources/billing-api.json</code></p>
+      </div>
+      <button id="sync-btn" type="button" data-testid="sync-button">Sync now</button>
+    </header>
+
+    <main>
+      <p id="status" role="status" aria-live="polite" data-testid="status" class="status"></p>
+
+      <section aria-labelledby="endpoints-title">
+        <h2 id="endpoints-title">Endpoints</h2>
+        <table data-testid="endpoints-table">
+          <thead>
+            <tr><th>Method</th><th>Path</th><th>Summary</th><th>Auth</th><th>Owner</th></tr>
+          </thead>
+          <tbody id="endpoints-body"></tbody>
+        </table>
+        <p id="endpoints-error" class="err" role="alert" data-testid="endpoints-error" hidden></p>
+        <p id="endpoints-empty" class="muted" hidden>No endpoints are defined.</p>
+      </section>
+
+      <section aria-labelledby="preview-title">
+        <h2 id="preview-title">Generated docs/API.md</h2>
+        <pre id="preview" data-testid="preview" tabindex="0"></pre>
+      </section>
+
+      <section aria-labelledby="history-title">
+        <h2 id="history-title">Recent syncs <span id="history-mode" class="muted"></span></h2>
+        <table data-testid="history-table">
+          <thead>
+            <tr><th>Time</th><th>Status</th><th>Endpoints</th><th>Not Found</th><th>Error</th></tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

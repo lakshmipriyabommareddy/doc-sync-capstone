@@ -1,0 +1,33 @@
+{
+  "name": "agentic-sdlc-doc-sync",
+  "version": "1.0.0",
+  "description": "Automated Documentation Sync delivered through an agentic SDLC (GitHub Copilot agents, skills, hooks and MCP). Node.js, no runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "bin": {
+    "docsync": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "web",
+    "db",
+    "sources",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "sync": "node src/cli.js sources/billing-api.json --out docs/API.md",
+    "start": "node src/server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "playwright test --config e2e/playwright.config.js",
+    "build": "node scripts/build.mjs",
+    "deploy:local": "node scripts/deploy-local.mjs",
+    "stop:local": "node scripts/stop-local.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
