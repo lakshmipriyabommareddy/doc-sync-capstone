@@ -1,6 +1,6 @@
 # Demo 1: GitHub Copilot (VS Code)
 
-Epic: **SUP-10** (sub-tasks SUP-11 to SUP-25). Total: about 35 to 45 minutes with a pause for human review after each assistant.
+Epic: **SUP-1** (sub-tasks SUP-2 to SUP-9 and SUP-26 to SUP-30). Total: about 35 to 45 minutes with a pause for human review after each assistant.
 
 ## Before the demo (10 minutes, once)
 
@@ -21,12 +21,12 @@ Epic: **SUP-10** (sub-tasks SUP-11 to SUP-25). Total: about 35 to 45 minutes wit
 In Copilot Chat choose **Agent** mode and run the prompt:
 
 ```text
-/run-sdlc SUP-10
+/run-sdlc SUP-1
 ```
 
 | # | You say / do | Assistant (agent) | What to show the audience | Human review |
 | --- | --- | --- | --- | --- |
-| 1 | Answer the clarifying questions (suggest: "badge counts Not Found fields across all endpoints, no backend change") | `requirements-analyst` | It reads SUP-10 and its sub-tasks through the Atlassian MCP; `docs/requirements.md` | "approve step 1, <your name>" |
+| 1 | Answer the clarifying questions (suggest: "badge counts Not Found fields across all endpoints, no backend change") | `requirements-analyst` | It reads SUP-1 and its sub-tasks through the Atlassian MCP; `docs/requirements.md` | "approve step 1, <your name>" |
 | 2 | Continue | `architect` | Component diagram, REST table; `docs/hld.md`, `lld.md` | approve step 2 |
 | 3 | Continue | `design-reviewer` (read-only) | Findings D-n, decisions appended to architecture | approve step 3 |
 | 4 | Continue | `planner` | Dependency-ordered tasks, blocked-by column | approve step 4 |

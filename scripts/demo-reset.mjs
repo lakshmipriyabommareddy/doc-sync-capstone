@@ -8,16 +8,26 @@ const docs = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url))
 const archive = path.join(docs, 'previous-run');
 const STEP_DOCS = ['analysis', 'requirements', 'architecture', 'design-review', 'impl-plan', 'review-report', 'verification-report', 'pull-request', 'sdlc-status'].map((n) => `${n}.md`);
 
+const TICKETS = {
+  'SUP-1': ['SUP-1', 'SUP-26', 'SUP-26', 'SUP-1', 'SUP-2 to SUP-6, SUP-8', 'SUP-27', 'SUP-7, SUP-8', 'SUP-29'],
+  'SUP-10': ['SUP-11', 'SUP-12', 'SUP-13', 'SUP-14', 'SUP-15, SUP-16, SUP-20', 'SUP-17', 'SUP-21, SUP-19, SUP-22', 'SUP-23'],
+};
+const ticketArg = process.argv.find((a) => a.startsWith('--ticket='))?.slice('--ticket='.length) ?? 'SUP-1';
+const jira = TICKETS[ticketArg];
+if (!jira) {
+  process.stderr.write(`Unknown ticket ${ticketArg}. Use --ticket=SUP-1 (Copilot) or --ticket=SUP-10 (Cursor).\n`);
+  process.exit(1);
+}
 const STEPS = [
-  [1, 'Requirements', 'requirements-analyst', '`docs/analysis.md`, `docs/requirements.md`', 'SUP-11'],
-  [2, 'Architecture', 'architect', '`docs/architecture.md`', 'SUP-12'],
-  [3, 'Design review', 'design-reviewer', '`docs/design-review.md`', 'SUP-13'],
-  [4, 'Implementation plan', 'planner', '`docs/impl-plan.md`', 'SUP-14'],
-  [5, 'Implementation', 'implementer', 'code, tests, features, e2e', 'SUP-15, SUP-16, SUP-20'],
-  [6, 'Review', 'code-reviewer', '`docs/review-report.md`', 'SUP-17'],
-  [7, 'Verify', 'verifier', '`docs/verification-report.md`', 'SUP-21, SUP-19, SUP-22'],
-  [8, 'Pull request', 'pr-author', '`docs/pull-request.md`, `CHANGELOG.md`', 'SUP-23'],
-];
+  [1, 'Requirements', 'requirements-analyst', '`docs/analysis.md`, `docs/requirements.md`'],
+  [2, 'Architecture', 'architect', '`docs/architecture.md`'],
+  [3, 'Design review', 'design-reviewer', '`docs/design-review.md`'],
+  [4, 'Implementation plan', 'planner', '`docs/impl-plan.md`'],
+  [5, 'Implementation', 'implementer', 'code, tests, features, e2e'],
+  [6, 'Review', 'code-reviewer', '`docs/review-report.md`'],
+  [7, 'Verify', 'verifier', '`docs/verification-report.md`'],
+  [8, 'Pull request', 'pr-author', '`docs/pull-request.md`, `CHANGELOG.md`'],
+].map((step, index) => [...step, jira[index]]);
 
 function freshStatus() {
   const rows = STEPS.map(([n, step, agent, artefact, jira]) => `| ${n} | ${step} | \`${agent}\` | ${artefact} | ${jira} | pending | | |`);

@@ -2,7 +2,7 @@
 description: Run the agentic SDLC for a Jira story, with a human gate after every step
 agent: sdlc-orchestrator
 ---
-Run the Automated Documentation Sync SDLC for the Jira ticket `${input:ticket:SUP-10}`.
+Run the Automated Documentation Sync SDLC for the Jira ticket `${input:ticket:SUP-1}`.
 
 1. Read the ticket and its sub-tasks with the Atlassian MCP tools.
 2. Follow the `sdlc-pipeline` skill from step 1 (requirements) to step 8 (pull request).
