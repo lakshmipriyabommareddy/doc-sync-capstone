@@ -35,7 +35,9 @@ process.stdout.write('unit and integration tests ok\n');
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
-const packed = JSON.parse(run('npm', ['pack', '--json', '--pack-destination', dist]));
+const npmCli = process.env.npm_execpath;
+const npm = (args) => (npmCli ? run(process.execPath, [npmCli, ...args]) : run('npm', args));
+const packed = JSON.parse(npm(['pack', '--json', '--pack-destination', dist]));
 const artefact = path.join(dist, packed[0].filename);
 const sha256 = createHash('sha256').update(fs.readFileSync(artefact)).digest('hex');
 const manifest = {
