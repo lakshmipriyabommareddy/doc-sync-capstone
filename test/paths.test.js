@@ -27,11 +27,19 @@ test('traversal, absolute outside paths and URLs are rejected', () => {
   }
 });
 
-test('symlink escaping the repository is rejected (D5)', () => {
+test('symlink escaping the repository is rejected (D5)', (t) => {
   const root = makeRepo();
   const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'outside-'));
   try {
-    fs.symlinkSync(outside, path.join(root, 'docs', 'link'));
+    try {
+      fs.symlinkSync(outside, path.join(root, 'docs', 'link'), 'dir');
+    } catch (error) {
+      if (error.code === 'EPERM' || error.code === 'EACCES') {
+        t.skip('creating symlinks needs Developer Mode or administrator rights on Windows');
+        return;
+      }
+      throw error;
+    }
     assert.throws(() => resolveWithinRoot('docs/link/x.md', root), SyncError);
   } finally {
     cleanup(root);
