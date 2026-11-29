@@ -1,33 +1,36 @@
-# Analysis: gaps and enhancements
+# Analysis: gaps and open questions (Cursor run)
 
-Baseline application: the earlier Python `docsync` prototype (CLI that renders `sources/billing-api.json` into `docs/API.md`). It works, but it is limited. This run analyses it and plans the enhancements. Jira parent: SUP-1, with sub-tasks SUP-2 to SUP-9.
+Inputs read through the Atlassian MCP: epic SUP-31, its 14 sub-tasks (SUP-32 to SUP-45), the acceptance criteria of SUP-32 and the setup comment on SUP-31. The epic links no Confluence page, and Confluence returns 404 on this site, so no Confluence input was available.
 
-## Gaps found
+Baseline: the Node.js documentation sync (`src/`, `web/`, `test/`, `e2e/`) built in the earlier run. This run is a repeat of the full SDLC with Cursor, with the human gates recorded in `docs/sdlc-status.md`.
 
-| ID | Gap | Impact |
-| --- | --- | --- |
-| G1 | Python only; the SDLC itself was driven by a Python orchestrator script | Extra runtime; the pipeline was not driven by Copilot customisations alone |
-| G2 | CLI only; no way to look at the endpoints or trigger a sync from a browser | Hard to demo and to review |
-| G3 | No HTTP API | Other tools cannot trigger or read a sync |
-| G4 | No record of past syncs | No audit trail |
-| G5 | No build, package or deploy step | Nothing deployable |
-| G6 | No Gherkin cases and no browser-level tests | Behaviour is not stated in business language |
-| G7 | Jira and Confluence were not part of the flow | Requirements and documents lived only in the repo |
+## What the epic already states
 
-## Enhancements
+| Topic | Statement in SUP-31 |
+| --- | --- |
+| Input and output | Reads `sources/billing-api.json`, writes `docs/API.md` |
+| Fields | method, path, summary, auth, owner per endpoint |
+| Missing or credential-like value | `Not Found`; `Bearer token required` is kept |
+| Empty endpoint list | `No endpoints are defined.` |
+| Bad source | Fails and leaves the old document untouched |
+| Delivery | Local web console, REST API, SQLite history |
+| Live enhancement (E8) | `Not Found` summary badge in the console header, Gherkin scenario, Playwright test |
 
-| ID | Enhancement | Jira | Closes |
+## Gaps
+
+| ID | Gap | Question asked | Assumed answer |
 | --- | --- | --- | --- |
-| E1 | Node.js port of the sync core and CLI (no dependencies) | SUP-2, SUP-3 | G1 |
-| E2 | Web console (front end) | SUP-4 | G2 |
-| E3 | REST API with local-only hardening (back end) | SUP-5 | G3 |
-| E4 | Sync history in SQLite | SUP-6 | G4 |
-| E5 | Build script, `.tgz` artefact, local deployment | SUP-7 | G5 |
-| E6 | Gherkin cases, unit and integration tests, Playwright E2E | SUP-8 | G6 |
-| E7 | Copilot-native SDLC: agents, skills, instructions, hooks, MCP; no Python | SUP-9 | G1, G7 |
+| G1 | The secret rule names the auth field only by example | Does it apply to summary and owner too? | Yes, to all five fields (Decision 1) |
+| G2 | Endpoint order is not stated | Source order or sorted? | Source order (Decision 2) |
+| G3 | "A bad source fails" does not say what a bad source is, or how failure is reported | Which inputs fail, and with what exit code? | Missing, empty, malformed, oversized or wrong-shape source; non-zero exit and a clear message (Decision 3) |
+| G4 | History size is not stated | How long is history kept? | Last 500 runs; memory fallback if SQLite is unavailable (Decision 4) |
+| G5 | The badge count is not defined | What counts as one "field Not Found"? | Each endpoint field rendered as `Not Found` counts once (Decision 5) |
+| G6 | No Confluence page is linked and Confluence is not enabled | Where do FRD, Architecture, Design and Wireframes live? | In the repo; paste-ready text in `docs/confluence-pages.md` (limitation) |
+
+The questions were sent to the person in one batch. The questionnaire was cancelled, so the recommended answers were applied as assumptions. They are open for confirmation at the step 1 approval.
 
 ## Constraints
 
-- No Python anywhere in this repository.
-- No runtime dependencies. Playwright is a dev dependency used only for E2E tests.
-- Jira and GitHub access go through MCP servers (`.mcp.json`).
+- No Python anywhere. Node.js standard library only at runtime. Playwright is a dev dependency used for E2E tests only.
+- Jira access goes through the Atlassian MCP. GitHub pull requests need `GITHUB_PAT`, which is not set in this run (see step 8).
+- Each step needs a human approval before the next one starts.

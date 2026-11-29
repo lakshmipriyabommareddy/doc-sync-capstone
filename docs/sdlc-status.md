@@ -4,13 +4,13 @@ Approvals are recorded by the person, never by an agent. Status values: `pending
 
 | # | Step | Agent | Artefact | Jira | Status | Approver | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Requirements | `requirements-analyst` | `docs/analysis.md`, `docs/requirements.md` | SUP-1 | awaiting approval | | |
-| 2 | Architecture | `architect` | `docs/architecture.md` | SUP-1 | awaiting approval | | |
-| 3 | Design review | `design-reviewer` | `docs/design-review.md` | SUP-1 | awaiting approval | | |
-| 4 | Implementation plan | `planner` | `docs/impl-plan.md` | SUP-1 | awaiting approval | | |
-| 5 | Implementation | `implementer` | `src/`, `web/`, `db/`, `test/`, `e2e/`, `features/`, `scripts/` | SUP-2 to SUP-8 | awaiting approval | | |
-| 6 | Review | `code-reviewer` | `docs/review-report.md` | SUP-1 | awaiting approval | | |
-| 7 | Verify | `verifier` | `docs/verification-report.md` | SUP-1 | awaiting approval | | |
-| 8 | Pull request | `pr-author` | `docs/pull-request.md`, `CHANGELOG.md` | SUP-1 | awaiting approval | | |
+| 1 | Requirements | `requirements-analyst` | `docs/analysis.md`, `docs/requirements.md` | SUP-32 | awaiting approval | | |
+| 2 | Architecture | `architect` | `docs/architecture.md` | SUP-33 | pending | | |
+| 3 | Design review | `design-reviewer` | `docs/design-review.md` | SUP-34 | pending | | |
+| 4 | Implementation plan | `planner` | `docs/impl-plan.md` | SUP-35 | pending | | |
+| 5 | Implementation | `implementer` | code, tests, features, e2e | SUP-36, SUP-37, SUP-41 | pending | | |
+| 6 | Review | `code-reviewer` | `docs/review-report.md` | SUP-38 | pending | | |
+| 7 | Verify | `verifier` | `docs/verification-report.md` | SUP-42, SUP-40, SUP-43 | pending | | |
+| 8 | Pull request | `pr-author` | `docs/pull-request.md`, `CHANGELOG.md` | SUP-44 | pending | | |
 
 To approve a step, tell the orchestrator "approve step N" together with your name; it then fills in the last two columns.
