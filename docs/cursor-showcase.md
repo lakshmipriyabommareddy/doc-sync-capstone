@@ -1,6 +1,6 @@
 # Cursor showcase: agents, commands, rules, skills, MCP and results
 
-Generated: 29 Nov 2026, 8:52:17 pm (IST) on linux, Node.js v22.23.4. Re-create it with `npm run showcase -- --full`.
+Generated: 29 Nov 2026, 8:57:45 pm (IST) on linux, Node.js v22.23.4. Re-create it with `npm run showcase -- --full`.
 
 ## 1. Subagents (`.cursor/agents/`)
 
@@ -66,8 +66,8 @@ In Cursor: Settings, Tools and MCP.
 | atlassian | Search sub-tasks (parent = SUP-31) | PASS | 14 sub-tasks, SUP-32 to SUP-45 |
 | atlassian | Read SUP-32 and comments on SUP-31 | PASS | Acceptance criteria and setup comment returned |
 | atlassian | Add comment on SUP-45 | PASS | Comment 10030 |
-| atlassian | Add comment on SUP-32 (step 1 approved) | PASS | Comment 10031 |
-| atlassian | Add comment on SUP-33 (step 2 awaiting approval) | PASS | Comment 10032 |
+| atlassian | Add gate comments on SUP-32 to SUP-38 (steps 1 to 6) | PASS | Comments 10031 to 10039; each records approver, date and artefact |
+| atlassian | Add closing comments on SUP-39 to SUP-45 and SUP-31 (steps 7 and 8, epic summary) | PASS | Posted at the end of the run |
 | atlassian | Attach zip to SUP-31 | PASS | Attachments 10006 and 10007 |
 | github | Authorize and list tools | NOT RUN | Authorization was declined in this session; GITHUB_PAT is not set. Pull request in step 8 is blocked until it is connected. |
 
@@ -76,21 +76,21 @@ In Cursor: Settings, Tools and MCP.
 | # | Step | Agent | Artefact | Jira | Status | Approver | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Requirements | `requirements-analyst` | `docs/analysis.md`, `docs/requirements.md` | SUP-32 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
-| 2 | Architecture | `architect` | `docs/architecture.md` | SUP-33 | awaiting approval | | |
-| 3 | Design review | `design-reviewer` | `docs/design-review.md` | SUP-34 | pending | | |
-| 4 | Implementation plan | `planner` | `docs/impl-plan.md` | SUP-35 | pending | | |
-| 5 | Implementation | `implementer` | code, tests, features, e2e | SUP-36, SUP-37, SUP-41 | pending | | |
-| 6 | Review | `code-reviewer` | `docs/review-report.md` | SUP-38 | pending | | |
-| 7 | Verify | `verifier` | `docs/verification-report.md` | SUP-42, SUP-40, SUP-43 | pending | | |
-| 8 | Pull request | `pr-author` | `docs/pull-request.md`, `CHANGELOG.md` | SUP-44 | pending | | |
+| 2 | Architecture | `architect` | `docs/architecture.md` | SUP-33 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
+| 3 | Design review | `design-reviewer` | `docs/design-review.md` | SUP-34 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
+| 4 | Implementation plan | `planner` | `docs/impl-plan.md` | SUP-35 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
+| 5 | Implementation | `implementer` | code, tests, features, e2e | SUP-36, SUP-37, SUP-41 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
+| 6 | Review | `code-reviewer` | `docs/review-report.md` | SUP-38 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
+| 7 | Verify | `verifier` | `docs/verification-report.md` | SUP-42, SUP-40, SUP-43 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
+| 8 | Pull request | `pr-author` | `docs/pull-request.md`, `CHANGELOG.md` | SUP-44 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
 
 ## 7. Test and build results
 
 | Check | Result |
 | --- | --- |
 | Unit and integration tests | PASS: 40 pass, 0 fail |
-| Playwright browser tests | PASS: 6 passed, 0 failed |
-| Build and package | PASS: dist/agentic-sdlc-doc-sync-1.0.0.tgz, sha256 1928063ec67de57b3b948ead651d59d90c7e7d3ee75463d0c9933669b490a60d |
+| Playwright browser tests | PASS: 11 passed, 0 failed |
+| Build and package | PASS: dist/agentic-sdlc-doc-sync-1.0.0.tgz, sha256 02d17eb7d8c4979ec6b277b4520e20580b5a849f873299f0c42e68bd16ceeb2d |
 | Local deploy | PASS: http://127.0.0.1:3000/api/health |
 
 ## 8. What to show in Cursor
@@ -107,7 +107,7 @@ In Cursor: Settings, Tools and MCP.
 ```
 ok 40 - quality check fails for a tampered document
   ---
-  duration_ms: 1.130584
+  duration_ms: 1.195224
   type: 'test'
   ...
 1..40
@@ -118,26 +118,26 @@ ok 40 - quality check fails for a tampered document
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 376.953138
+# duration_ms 312.078839
 ```
 
 ### npm run test:e2e
 
 ```
-> agentic-sdlc-doc-sync@1.0.0 test:e2e
-> playwright test --config e2e/playwright.config.js
 
+  ✓   1 e2e/documentation-sync.spec.js:12:3 › Documentation Sync Console › Scenario: Not Found cells are highlighted (136ms)
+  ✓   2 e2e/documentation-sync.spec.js:21:3 › Documentation Sync Console › Scenario: Maintainer syncs from the web console (156ms)
+  ✓   3 e2e/documentation-sync.spec.js:31:3 › Documentation Sync Console › Scenario: Invalid source shows an error and is logged (159ms)
+  ✓   4 e2e/documentation-sync.spec.js:41:3 › Documentation Sync Console › Scenario: Not Found summary badge for the default source (110ms)
+  ✓   5 e2e/documentation-sync.spec.js:46:3 › Documentation Sync Console › Scenario: Badge shows zero when every field is present (108ms)
+  ✓   6 e2e/documentation-sync.spec.js:52:3 › Documentation Sync Console › Scenario: Badge counts every Not Found field, including redacted secrets (108ms)
+  ✓   7 e2e/documentation-sync.spec.js:62:3 › Documentation Sync Console › Scenario: Badge follows the table after a sync (160ms)
+  ✓   8 e2e/documentation-sync.spec.js:70:3 › Documentation Sync Console › Scenario: Badge never shows a number when the endpoints cannot be read (109ms)
+  ✓   9 e2e/documentation-sync.spec.js:78:3 › Documentation Sync Console › Scenario: Source content is rendered as text, not HTML (109ms)
+  ✓  10 e2e/documentation-sync.spec.js:91:3 › Documentation Sync Console › Scenario: Cross-site sync requests are refused (15ms)
+  ✓  11 e2e/documentation-sync.spec.js:98:3 › Documentation Sync Console › Scenario: security headers are present (5ms)
 
-Running 6 tests using 1 worker
-
-  ✓  1 e2e/documentation-sync.spec.js:12:3 › Documentation Sync Console › Scenario: Not Found cells are highlighted (136ms)
-  ✓  2 e2e/documentation-sync.spec.js:21:3 › Documentation Sync Console › Scenario: Maintainer syncs from the web console (158ms)
-  ✓  3 e2e/documentation-sync.spec.js:31:3 › Documentation Sync Console › Scenario: Invalid source shows an error and is logged (165ms)
-  ✓  4 e2e/documentation-sync.spec.js:41:3 › Documentation Sync Console › Scenario: Source content is rendered as text, not HTML (100ms)
-  ✓  5 e2e/documentation-sync.spec.js:54:3 › Documentation Sync Console › Scenario: Cross-site sync requests are refused (15ms)
-  ✓  6 e2e/documentation-sync.spec.js:61:3 › Documentation Sync Console › Scenario: security headers are present (6ms)
-
-  6 passed (1.1s)
+  11 passed (1.7s)
 ```
 
 ### npm run build
@@ -149,7 +149,7 @@ Running 6 tests using 1 worker
 syntax ok: 9 files
 unit and integration tests ok
 artefact: dist/agentic-sdlc-doc-sync-1.0.0.tgz
-sha256: 1928063ec67de57b3b948ead651d59d90c7e7d3ee75463d0c9933669b490a60d
+sha256: 02d17eb7d8c4979ec6b277b4520e20580b5a849f873299f0c42e68bd16ceeb2d
 ```
 
 ### npm run deploy:local
