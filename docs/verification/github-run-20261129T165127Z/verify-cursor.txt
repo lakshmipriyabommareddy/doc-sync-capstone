@@ -1,0 +1,27 @@
+
+> agentic-sdlc-doc-sync@1.0.0 verify:cursor
+> node scripts/verify-cursor.mjs --e2e
+
+[PASS] Environment: Node.js v22.23.4 (needs 22.5 or newer)
+[PASS] Files: .cursor/mcp.json
+[PASS] Files: .cursor/rules/sdlc.mdc
+[PASS] Files: .cursor/rules/javascript.mdc
+[PASS] Files: .cursor/commands/run-sdlc.md
+[PASS] Files: .cursor/commands/approve-step.md
+[PASS] Files: docs/demo-cursor.md
+[PASS] Files: scripts/demo-reset.mjs
+[PASS] Subagents: 11 Cursor subagents (same set as Copilot)
+[PASS] MCP config: Servers defined: atlassian, github
+[PASS] MCP config: Atlassian URL is https://mcp.atlassian.com/v2/mcp
+[PASS] MCP config: No literal GitHub token in mcp.json (token is read from GITHUB_PAT)
+[PASS] MCP reachability: atlassian endpoint answers (HTTP 401 (401 or 403 is normal before sign-in))
+[PASS] MCP reachability: github endpoint answers (HTTP 401 (401 or 403 is normal before sign-in))
+[PASS] Commands: run-sdlc defaults to SUP-31
+[PASS] Commands: demo:reset:cursor maps to SUP-31 sub-tasks
+[PASS] Demo script: docs/demo-cursor.md is for SUP-31
+[PASS] Tests: Unit and integration tests: 40 pass, 0 fail
+[PASS] Tests: Browser tests (Playwright): 11 passed, 0 failed
+
+Verdict: PASS
+Report: docs/verification/cursor-2026-11-29T16-51-34-972Z.md
+exit=0

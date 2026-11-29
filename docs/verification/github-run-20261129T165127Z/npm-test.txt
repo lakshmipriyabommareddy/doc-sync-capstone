@@ -1,0 +1,257 @@
+
+> agentic-sdlc-doc-sync@1.0.0 test
+> node --test "test/*.test.js"
+
+TAP version 13
+# Subtest: cli writes the document and exits 0
+ok 1 - cli writes the document and exits 0
+  ---
+  duration_ms: 42.622297
+  type: 'test'
+  ...
+# Subtest: cli exits 1 with a clear message on bad input
+ok 2 - cli exits 1 with a clear message on bad input
+  ---
+  duration_ms: 33.139963
+  type: 'test'
+  ...
+# Subtest: cli --verify-only checks without writing
+ok 3 - cli --verify-only checks without writing
+  ---
+  duration_ms: 83.842484
+  type: 'test'
+  ...
+# (node:350713) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: memory fallback records newest first (D8)
+ok 4 - memory fallback records newest first (D8)
+  ---
+  duration_ms: 1.066955
+  type: 'test'
+  ...
+# Subtest: sqlite history persists across opens
+ok 5 - sqlite history persists across opens
+  ---
+  duration_ms: 11.507384
+  type: 'test'
+  ...
+# Subtest: an unusable database path falls back to memory
+ok 6 - an unusable database path falls back to memory
+  ---
+  duration_ms: 0.524029
+  type: 'test'
+  ...
+# Subtest: review F3: history keeps only the most recent 500 runs
+ok 7 - review F3: history keeps only the most recent 500 runs
+  ---
+  duration_ms: 0.638371
+  type: 'test'
+  ...
+# Subtest: review F3: sqlite history is pruned too
+ok 8 - review F3: sqlite history is pruned too
+  ---
+  duration_ms: 253.966438
+  type: 'test'
+  ...
+# Subtest: ordinary tool calls are allowed
+ok 9 - ordinary tool calls are allowed
+  ---
+  duration_ms: 52.021487
+  type: 'test'
+  ...
+# Subtest: credentials in tool arguments are denied
+ok 10 - credentials in tool arguments are denied
+  ---
+  duration_ms: 90.341453
+  type: 'test'
+  ...
+# Subtest: hook files cannot be edited, but can be read
+ok 11 - hook files cannot be edited, but can be read
+  ---
+  duration_ms: 72.822253
+  type: 'test'
+  ...
+# Subtest: force pushes are denied
+ok 12 - force pushes are denied
+  ---
+  duration_ms: 23.337029
+  type: 'test'
+  ...
+# Subtest: malformed or empty input fails open
+ok 13 - malformed or empty input fails open
+  ---
+  duration_ms: 46.777059
+  type: 'test'
+  ...
+# Subtest: paths inside the root resolve
+ok 14 - paths inside the root resolve
+  ---
+  duration_ms: 2.489733
+  type: 'test'
+  ...
+# Subtest: traversal, absolute outside paths and URLs are rejected
+ok 15 - traversal, absolute outside paths and URLs are rejected
+  ---
+  duration_ms: 0.891359
+  type: 'test'
+  ...
+# Subtest: symlink escaping the repository is rejected (D5)
+ok 16 - symlink escaping the repository is rejected (D5)
+  ---
+  duration_ms: 0.755233
+  type: 'test'
+  ...
+# Subtest: missing values become Not Found
+ok 17 - missing values become Not Found
+  ---
+  duration_ms: 0.584079
+  type: 'test'
+  ...
+# Subtest: descriptive auth text is kept (D4)
+ok 18 - descriptive auth text is kept (D4)
+  ---
+  duration_ms: 0.322669
+  type: 'test'
+  ...
+# Subtest: secrets are never displayed (D4)
+ok 19 - secrets are never displayed (D4)
+  ---
+  duration_ms: 0.881658
+  type: 'test'
+  ...
+# Subtest: newlines are flattened
+ok 20 - newlines are flattened
+  ---
+  duration_ms: 0.109096
+  type: 'test'
+  ...
+# Subtest: health, endpoints and security headers
+ok 21 - health, endpoints and security headers
+  ---
+  duration_ms: 22.277363
+  type: 'test'
+  ...
+# Subtest: sync writes docs/API.md, records history and passes the quality check
+ok 22 - sync writes docs/API.md, records history and passes the quality check
+  ---
+  duration_ms: 16.545962
+  type: 'test'
+  ...
+# Subtest: D2: POST requires JSON content type, local Host and same Origin
+ok 23 - D2: POST requires JSON content type, local Host and same Origin
+  ---
+  duration_ms: 9.017557
+  type: 'test'
+  ...
+# Subtest: D1: the output can only be a .md file under docs/
+ok 24 - D1: the output can only be a .md file under docs/
+  ---
+  duration_ms: 13.398013
+  type: 'test'
+  ...
+# Subtest: a request cannot choose the source file
+ok 25 - a request cannot choose the source file
+  ---
+  duration_ms: 2.864713
+  type: 'test'
+  ...
+# Subtest: malformed bodies are rejected
+ok 26 - malformed bodies are rejected
+  ---
+  duration_ms: 3.648138
+  type: 'test'
+  ...
+# Subtest: D6: concurrent syncs all succeed and leave a valid document
+ok 27 - D6: concurrent syncs all succeed and leave a valid document
+  ---
+  duration_ms: 19.428441
+  type: 'test'
+  ...
+# Subtest: D7: static files stay inside web/
+ok 28 - D7: static files stay inside web/
+  ---
+  duration_ms: 4.804753
+  type: 'test'
+  ...
+# Subtest: D10: a broken source returns a sanitised error and is logged
+ok 29 - D10: a broken source returns a sanitised error and is logged
+  ---
+  duration_ms: 2.32648
+  type: 'test'
+  ...
+# Subtest: review F1: GET requests with a foreign Host header are refused (DNS rebinding)
+ok 30 - review F1: GET requests with a foreign Host header are refused (DNS rebinding)
+  ---
+  duration_ms: 3.919771
+  type: 'test'
+  ...
+# Subtest: review F2: a hand-written document is never overwritten
+ok 31 - review F2: a hand-written document is never overwritten
+  ---
+  duration_ms: 3.674498
+  type: 'test'
+  ...
+# Subtest: generates the document with all five fields
+ok 32 - generates the document with all five fields
+  ---
+  duration_ms: 3.417401
+  type: 'test'
+  ...
+# Subtest: missing and empty fields are written as Not Found
+ok 33 - missing and empty fields are written as Not Found
+  ---
+  duration_ms: 1.674124
+  type: 'test'
+  ...
+# Subtest: empty endpoint list produces the status line
+ok 34 - empty endpoint list produces the status line
+  ---
+  duration_ms: 1.410578
+  type: 'test'
+  ...
+# Subtest: secrets in the source never reach the document
+ok 35 - secrets in the source never reach the document
+  ---
+  duration_ms: 1.218526
+  type: 'test'
+  ...
+# Subtest: invalid sources fail with a SyncError and leave no output
+ok 36 - invalid sources fail with a SyncError and leave no output
+  ---
+  duration_ms: 3.784068
+  type: 'test'
+  ...
+# Subtest: oversized source is rejected (D9)
+ok 37 - oversized source is rejected (D9)
+  ---
+  duration_ms: 9.817499
+  type: 'test'
+  ...
+# Subtest: destination cannot be the source file or a directory
+ok 38 - destination cannot be the source file or a directory
+  ---
+  duration_ms: 1.192824
+  type: 'test'
+  ...
+# Subtest: failed sync keeps the previous document and leaves no temp files (D6)
+ok 39 - failed sync keeps the previous document and leaves no temp files (D6)
+  ---
+  duration_ms: 1.432997
+  type: 'test'
+  ...
+# Subtest: quality check fails for a tampered document
+ok 40 - quality check fails for a tampered document
+  ---
+  duration_ms: 1.010928
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 331.404175
+exit=0
