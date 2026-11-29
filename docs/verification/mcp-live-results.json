@@ -1,0 +1,14 @@
+{
+  "date": "29 Nov 2026",
+  "where": "Cursor Cloud Agent session",
+  "results": [
+    { "server": "atlassian", "operation": "Read issue SUP-31", "result": "PASS", "evidence": "Epic returned with description and labels" },
+    { "server": "atlassian", "operation": "Search sub-tasks (parent = SUP-31)", "result": "PASS", "evidence": "14 sub-tasks, SUP-32 to SUP-45" },
+    { "server": "atlassian", "operation": "Read SUP-32 and comments on SUP-31", "result": "PASS", "evidence": "Acceptance criteria and setup comment returned" },
+    { "server": "atlassian", "operation": "Add comment on SUP-45", "result": "PASS", "evidence": "Comment 10030" },
+    { "server": "atlassian", "operation": "Add comment on SUP-32 (step 1 approved)", "result": "PASS", "evidence": "Comment 10031" },
+    { "server": "atlassian", "operation": "Add comment on SUP-33 (step 2 awaiting approval)", "result": "PASS", "evidence": "Comment 10032" },
+    { "server": "atlassian", "operation": "Attach zip to SUP-31", "result": "PASS", "evidence": "Attachments 10006 and 10007" },
+    { "server": "github", "operation": "Authorize and list tools", "result": "NOT RUN", "evidence": "Authorization was declined in this session; GITHUB_PAT is not set. Pull request in step 8 is blocked until it is connected." }
+  ]
+}
