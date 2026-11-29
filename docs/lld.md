@@ -13,7 +13,7 @@ Input: `docs/architecture.md`, `docs/hld.md`. Agent: `architect`. No code is wri
 | `src/history.js` | `openHistory(options)`, `recordRun(run)`, `listRuns(limit)` | SQLite table `sync_runs`; keeps the newest 500 rows; memory array as fallback. Stores sanitised messages only. |
 | `src/server.js` | `createServer(options)` | Routes listed in `docs/architecture.md`; loopback bind; Host and Origin checks; 4 KiB body cap; sync queue. |
 | `src/cli.js` | `main(argv)` | Parses `<source> --out <file> [--verify-only]`; exit 1 on `SyncError`. |
-| `web/app.js` | `render(endpoints)`, `updateNotFoundBadge(endpoints)` | Builds the table with `textContent`; `updateNotFoundBadge` counts cells whose text is `Not Found` and sets the badge text. |
+| `web/app.js` | `render(endpoints)`, `updateNotFoundBadge(endpoints)` | Builds the table with `textContent`; `updateNotFoundBadge` sums the `notFound` array lengths and sets the badge text; on a failed request it shows `Not Found count unavailable`. |
 
 ## Data shapes
 
@@ -27,7 +27,7 @@ Sync report: `{ status: 'ok' | 'error', endpoints: number, notFound: number, mes
 
 - Element: `<span data-testid="not-found-badge">` in the header of `web/index.html`.
 - Source of truth: the array returned by `GET /api/endpoints`.
-- Count: number of endpoint fields whose documented value is `Not Found`; for the default source this is 1 (the `owner` of `POST /invoices`).
+- Count: sum of the lengths of the `notFound` arrays in the `/api/endpoints` result (design review D1); for the default source this is 1 (the `owner` of `POST /invoices`).
 - Text: `1 field Not Found` (singular) or `N fields Not Found` (plural); `0 fields Not Found` when there are none.
 - Updated after each page load and after each successful sync.
 - Written with `textContent` only (NFR-5).

@@ -102,3 +102,15 @@ All API routes answer only on loopback, with Host and Origin checks and a JSON-o
 | FR-10, FR-13 | `web/` |
 | FR-12 | `scripts/build.mjs`, `scripts/deploy-local.mjs` |
 | NFR-1 to NFR-8 | as listed in the component table |
+
+## Design review amendments
+
+Applied after `docs/design-review.md` (D1 to D7).
+
+1. **Badge count (D1):** the badge is the sum of the lengths of the `notFound` arrays in `GET /api/endpoints`, not a count of table text. It always equals the server's `notFoundCount`.
+2. **Wording (D2):** `0 fields Not Found`, `1 field Not Found`, `N fields Not Found`.
+3. **Failure (D3):** if `GET /api/endpoints` fails, the badge shows `Not Found count unavailable` with `data-state="error"` and never a number.
+4. **Refresh (D4):** the badge is updated inside `loadEndpoints`, so it follows every sync.
+5. **Accessibility (D5):** the text carries the count; colour is extra.
+6. **Tests (D6):** default (1), none (0), several (2 or more) and the error case, each failing without the badge logic.
+7. **XSS (D7):** `textContent` only.
