@@ -1,0 +1,19 @@
+
+> agentic-sdlc-doc-sync@1.0.0 test:e2e
+> playwright test --config e2e/playwright.config.js
+
+[WebServer] (node:320661) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:320669) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/documentation-sync.spec.js:12:3 › Documentation Sync Console › Scenario: Not Found cells are highlighted (173ms)
+  ✓  2 e2e/documentation-sync.spec.js:21:3 › Documentation Sync Console › Scenario: Maintainer syncs from the web console (167ms)
+  ✓  3 e2e/documentation-sync.spec.js:31:3 › Documentation Sync Console › Scenario: Invalid source shows an error and is logged (165ms)
+  ✓  4 e2e/documentation-sync.spec.js:41:3 › Documentation Sync Console › Scenario: Source content is rendered as text, not HTML (102ms)
+  ✓  5 e2e/documentation-sync.spec.js:54:3 › Documentation Sync Console › Scenario: Cross-site sync requests are refused (15ms)
+  ✓  6 e2e/documentation-sync.spec.js:61:3 › Documentation Sync Console › Scenario: security headers are present (6ms)
+
+  6 passed (1.3s)

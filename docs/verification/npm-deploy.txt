@@ -1,0 +1,8 @@
+
+> agentic-sdlc-doc-sync@1.0.0 deploy:local
+> node scripts/deploy-local.mjs
+
+Deployed agentic-sdlc-doc-sync-1.0.0.tgz to .deploy/
+Health check ok: http://127.0.0.1:3000/api/health
+Console: http://127.0.0.1:3000
+Stop with: npm run stop:local

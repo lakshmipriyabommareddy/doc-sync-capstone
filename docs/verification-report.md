@@ -48,3 +48,17 @@ Agent: `verifier`. Date: 2026-11-27 (UTC). Environment: Linux, Node.js v22.23.4,
 - The Copilot agents, skills, prompt and hooks load in VS Code Copilot Chat: they could not be run in this environment. Only the hook handler script was tested directly.
 - Windows: path handling and the hook regex were tested with Windows-style strings only.
 - Confluence publishing and a GitHub pull request: see `docs/pull-request.md`.
+
+## Cursor setup run (29 Nov 2026, Cursor Cloud Agent)
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Atlassian MCP read | PASS: SUP-31 and its 14 sub-tasks (SUP-32 to SUP-45) returned | Jira query run in this session |
+| Atlassian MCP write | PASS: comment 10030 added to SUP-45 | Jira SUP-45 |
+| Unit and integration tests | PASS: 40 pass, 0 fail | `docs/verification/npm-test.txt` |
+| Playwright browser tests | PASS: 6 passed, 0 failed | `docs/verification/npm-e2e.txt` |
+| Build | PASS: `dist/agentic-sdlc-doc-sync-1.0.0.tgz`, sha256 `85d76ef544df7134cc34892836351b45549c324e14d4a7508b884175956e2118` | `docs/verification/npm-build.txt` |
+| Local deploy | PASS: health check ok on `http://127.0.0.1:3000/api/health` | `docs/verification/npm-deploy.txt` |
+| Cursor files, rules, commands, 11 subagents, `mcp.json` | PASS | `docs/verification/cursor-*.md` |
+
+Not tested in this run: the Cursor desktop app on the maintainer's laptop (MCP sign-in, slash commands, subagent list). The manual table in the `cursor-*.md` report covers those.
