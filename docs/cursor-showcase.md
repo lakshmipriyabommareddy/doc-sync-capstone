@@ -1,6 +1,6 @@
 # Cursor showcase: agents, commands, rules, skills, MCP and results
 
-Generated: 29 Nov 2026, 8:57:45 pm (IST) on linux, Node.js v22.23.4. Re-create it with `npm run showcase -- --full`.
+Generated: 29 Nov 2026, 9:30:40 pm (IST) on linux, Node.js v22.23.4. Re-create it with `npm run showcase -- --full`.
 
 ## 1. Subagents (`.cursor/agents/`)
 
@@ -69,7 +69,8 @@ In Cursor: Settings, Tools and MCP.
 | atlassian | Add gate comments on SUP-32 to SUP-38 (steps 1 to 6) | PASS | Comments 10031 to 10039; each records approver, date and artefact |
 | atlassian | Add closing comments on SUP-39 to SUP-45 and SUP-31 (steps 7 and 8, epic summary) | PASS | Posted at the end of the run |
 | atlassian | Attach zip to SUP-31 | PASS | Attachments 10006 and 10007 |
-| github | Authorize and list tools | NOT RUN | Authorization was declined in this session; GITHUB_PAT is not set. Pull request in step 8 is blocked until it is connected. |
+| atlassian | Transition SUP-32 to SUP-38 and SUP-40 to SUP-43 to Done | PASS | 11 issues moved with transition 61. SUP-39, SUP-44, SUP-45 and SUP-31 left open |
+| github | Authorize and list tools (4 attempts) | NOT RUN | Authorization was not granted in this session and GITHUB_PAT is not set. The pull request is delivered as cursor-demo-sup31.patch instead of a GitHub pull request. |
 
 ## 6. SDLC gates (`docs/sdlc-status.md`)
 
@@ -107,7 +108,7 @@ In Cursor: Settings, Tools and MCP.
 ```
 ok 40 - quality check fails for a tampered document
   ---
-  duration_ms: 1.195224
+  duration_ms: 0.881294
   type: 'test'
   ...
 1..40
@@ -118,26 +119,26 @@ ok 40 - quality check fails for a tampered document
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 312.078839
+# duration_ms 348.024226
 ```
 
 ### npm run test:e2e
 
 ```
 
-  ✓   1 e2e/documentation-sync.spec.js:12:3 › Documentation Sync Console › Scenario: Not Found cells are highlighted (136ms)
-  ✓   2 e2e/documentation-sync.spec.js:21:3 › Documentation Sync Console › Scenario: Maintainer syncs from the web console (156ms)
-  ✓   3 e2e/documentation-sync.spec.js:31:3 › Documentation Sync Console › Scenario: Invalid source shows an error and is logged (159ms)
-  ✓   4 e2e/documentation-sync.spec.js:41:3 › Documentation Sync Console › Scenario: Not Found summary badge for the default source (110ms)
-  ✓   5 e2e/documentation-sync.spec.js:46:3 › Documentation Sync Console › Scenario: Badge shows zero when every field is present (108ms)
+  ✓   1 e2e/documentation-sync.spec.js:12:3 › Documentation Sync Console › Scenario: Not Found cells are highlighted (162ms)
+  ✓   2 e2e/documentation-sync.spec.js:21:3 › Documentation Sync Console › Scenario: Maintainer syncs from the web console (154ms)
+  ✓   3 e2e/documentation-sync.spec.js:31:3 › Documentation Sync Console › Scenario: Invalid source shows an error and is logged (156ms)
+  ✓   4 e2e/documentation-sync.spec.js:41:3 › Documentation Sync Console › Scenario: Not Found summary badge for the default source (105ms)
+  ✓   5 e2e/documentation-sync.spec.js:46:3 › Documentation Sync Console › Scenario: Badge shows zero when every field is present (111ms)
   ✓   6 e2e/documentation-sync.spec.js:52:3 › Documentation Sync Console › Scenario: Badge counts every Not Found field, including redacted secrets (108ms)
-  ✓   7 e2e/documentation-sync.spec.js:62:3 › Documentation Sync Console › Scenario: Badge follows the table after a sync (160ms)
-  ✓   8 e2e/documentation-sync.spec.js:70:3 › Documentation Sync Console › Scenario: Badge never shows a number when the endpoints cannot be read (109ms)
-  ✓   9 e2e/documentation-sync.spec.js:78:3 › Documentation Sync Console › Scenario: Source content is rendered as text, not HTML (109ms)
-  ✓  10 e2e/documentation-sync.spec.js:91:3 › Documentation Sync Console › Scenario: Cross-site sync requests are refused (15ms)
-  ✓  11 e2e/documentation-sync.spec.js:98:3 › Documentation Sync Console › Scenario: security headers are present (5ms)
+  ✓   7 e2e/documentation-sync.spec.js:62:3 › Documentation Sync Console › Scenario: Badge follows the table after a sync (157ms)
+  ✓   8 e2e/documentation-sync.spec.js:70:3 › Documentation Sync Console › Scenario: Badge never shows a number when the endpoints cannot be read (92ms)
+  ✓   9 e2e/documentation-sync.spec.js:78:3 › Documentation Sync Console › Scenario: Source content is rendered as text, not HTML (112ms)
+  ✓  10 e2e/documentation-sync.spec.js:91:3 › Documentation Sync Console › Scenario: Cross-site sync requests are refused (14ms)
+  ✓  11 e2e/documentation-sync.spec.js:98:3 › Documentation Sync Console › Scenario: security headers are present (6ms)
 
-  11 passed (1.7s)
+  11 passed (1.8s)
 ```
 
 ### npm run build

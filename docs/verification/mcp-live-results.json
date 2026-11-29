@@ -45,10 +45,16 @@
       "evidence": "Attachments 10006 and 10007"
     },
     {
+      "server": "atlassian",
+      "operation": "Transition SUP-32 to SUP-38 and SUP-40 to SUP-43 to Done",
+      "result": "PASS",
+      "evidence": "11 issues moved with transition 61. SUP-39, SUP-44, SUP-45 and SUP-31 left open"
+    },
+    {
       "server": "github",
-      "operation": "Authorize and list tools",
+      "operation": "Authorize and list tools (4 attempts)",
       "result": "NOT RUN",
-      "evidence": "Authorization was declined in this session; GITHUB_PAT is not set. Pull request in step 8 is blocked until it is connected."
+      "evidence": "Authorization was not granted in this session and GITHUB_PAT is not set. The pull request is delivered as cursor-demo-sup31.patch instead of a GitHub pull request."
     }
   ]
 }

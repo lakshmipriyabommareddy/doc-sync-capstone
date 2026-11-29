@@ -28,7 +28,7 @@ From `docs/verification-report.md`, 29 Nov 2026:
 
 ## Known Limitations
 
-- This pull request was not opened on GitHub: the GitHub MCP was not authorized in this run and `GITHUB_PAT` is not set. The branch `demo/cursor` is committed locally and in the attached zip on SUP-31.
+- This pull request was not opened on GitHub: the GitHub MCP could not be authorized in this run and `GITHUB_PAT` is not set. It is delivered as a patch file instead, `cursor-demo-sup31.patch` (attached to SUP-31). Apply it with `git am cursor-demo-sup31.patch` on the commit `4cc986f`, then open the pull request from this description.
 - No inline review comments were posted for the same reason; the review is in `docs/review-report.md`.
 - Confluence publishing is not enabled on the site (404); paste-ready text is in `docs/confluence-pages.md`.
 - The run was executed by a Cursor Cloud Agent. The Cursor desktop app, its MCP sign-in and its slash commands were not exercised here.
