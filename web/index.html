@@ -12,7 +12,10 @@
         <h1>Documentation Sync Console</h1>
         <p class="muted">Billing API reference generated from <code>sources/billing-api.json</code></p>
       </div>
-      <button id="sync-btn" type="button" data-testid="sync-button">Sync now</button>
+      <div class="top-actions">
+        <span id="not-found-badge" class="badge" data-testid="not-found-badge" data-state="loading" role="status">Checking Not Found fields...</span>
+        <button id="sync-btn" type="button" data-testid="sync-button">Sync now</button>
+      </div>
     </header>
 
     <main>

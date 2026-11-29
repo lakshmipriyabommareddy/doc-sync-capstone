@@ -26,6 +26,20 @@ body {
   background: var(--card);
   border-bottom: 1px solid var(--line);
 }
+.top-actions { display: flex; align-items: center; gap: 14px; }
+.badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge[data-state="warn"] { background: var(--nf-bg); color: var(--nf-text); border-color: #e8cf8c; }
+.badge[data-state="ok"] { color: var(--ok); border-color: #a7d7b3; }
+.badge[data-state="error"] { color: var(--bad); border-color: #f0b5ae; }
 h1 { margin: 0; font-size: 22px; }
 h2 { margin: 0 0 12px; font-size: 17px; }
 main { max-width: 1000px; margin: 24px auto; padding: 0 24px; display: grid; gap: 20px; }

@@ -1,6 +1,18 @@
 const statusEl = document.getElementById('status');
 const syncButton = document.getElementById('sync-btn');
 const FIELDS = ['method', 'path', 'summary', 'auth', 'owner'];
+const badge = document.getElementById('not-found-badge');
+
+function updateNotFoundBadge(endpoints) {
+  if (!endpoints) {
+    badge.textContent = 'Not Found count unavailable';
+    badge.dataset.state = 'error';
+    return;
+  }
+  const count = endpoints.reduce((sum, endpoint) => sum + endpoint.notFound.length, 0);
+  badge.textContent = `${count} ${count === 1 ? 'field' : 'fields'} Not Found`;
+  badge.dataset.state = count > 0 ? 'warn' : 'ok';
+}
 
 function setStatus(text, kind) {
   statusEl.textContent = text;
@@ -29,6 +41,7 @@ async function loadEndpoints() {
   problem.hidden = true;
   try {
     const { endpoints } = await getJson('/api/endpoints');
+    updateNotFoundBadge(endpoints);
     empty.hidden = endpoints.length > 0;
     for (const endpoint of endpoints) {
       const row = document.createElement('tr');
@@ -38,6 +51,7 @@ async function loadEndpoints() {
       body.append(row);
     }
   } catch (error) {
+    updateNotFoundBadge(null);
     empty.hidden = true;
     problem.textContent = error.message;
     problem.hidden = false;

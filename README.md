@@ -1,12 +1,13 @@
 # Automated Documentation Sync (Agentic SDLC capstone)
 
-Generates `docs/API.md` from `sources/billing-api.json`, shows it in a local web console, and was built through an agentic SDLC driven by GitHub Copilot custom agents, skills, hooks and MCP (Atlassian, GitHub). Node.js standard library only; no Python.
+Generates `docs/API.md` from `sources/billing-api.json`, shows it in a local web console, and was built through an agentic SDLC driven by GitHub Copilot custom agents, skills, hooks and MCP (Atlassian, GitHub), and repeated in Cursor with rules, commands and subagents. Node.js standard library only; no Python.
 
 ## Rules implemented
 
 - Every endpoint documents `method`, `path`, `summary`, `auth`, `owner`.
 - A missing, empty or credential-like value is written as `Not Found`; `Bearer token required` is kept.
 - An empty endpoint list writes `No endpoints are defined.`
+- The console header shows a badge with the number of fields shown as `Not Found` (`1 field Not Found` for the default source, `Not Found count unavailable` if the endpoints cannot be read).
 - A bad source (missing, empty, malformed, remote URL, outside the repository) fails and leaves the old document untouched.
 
 ## Quick start

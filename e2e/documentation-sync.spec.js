@@ -38,6 +38,43 @@ test.describe('Documentation Sync Console', () => {
     await expect(page.locator('body')).not.toContainText('hunter2');
   });
 
+  test('Scenario: Not Found summary badge for the default source', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByTestId('not-found-badge')).toHaveText('1 field Not Found');
+  });
+
+  test('Scenario: Badge shows zero when every field is present', async ({ page }) => {
+    fs.writeFileSync(sourceFile, JSON.stringify({ endpoints: [{ method: 'GET', path: '/a', summary: 's', auth: 'Bearer token required', owner: 'team' }] }));
+    await page.goto('/');
+    await expect(page.getByTestId('not-found-badge')).toHaveText('0 fields Not Found');
+  });
+
+  test('Scenario: Badge counts every Not Found field, including redacted secrets', async ({ page }) => {
+    fs.writeFileSync(
+      sourceFile,
+      JSON.stringify({ endpoints: [{ method: 'GET', path: '/a', summary: '', auth: 'Bearer abc.def.ghi', owner: null }] }),
+    );
+    await page.goto('/');
+    await expect(page.getByTestId('not-found-badge')).toHaveText('3 fields Not Found');
+    await expect(page.locator('body')).not.toContainText('abc.def.ghi');
+  });
+
+  test('Scenario: Badge follows the table after a sync', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByTestId('not-found-badge')).toHaveText('1 field Not Found');
+    fs.writeFileSync(sourceFile, JSON.stringify({ endpoints: [{ method: 'GET', path: '/a', summary: 's', auth: 'Bearer token required', owner: 'team' }] }));
+    await page.getByTestId('sync-button').click();
+    await expect(page.getByTestId('not-found-badge')).toHaveText('0 fields Not Found');
+  });
+
+  test('Scenario: Badge never shows a number when the endpoints cannot be read', async ({ page }) => {
+    fs.writeFileSync(sourceFile, 'not json');
+    await page.goto('/');
+    const badge = page.getByTestId('not-found-badge');
+    await expect(badge).toHaveText('Not Found count unavailable');
+    await expect(badge).toHaveAttribute('data-state', 'error');
+  });
+
   test('Scenario: Source content is rendered as text, not HTML', async ({ page }) => {
     fs.writeFileSync(
       sourceFile,

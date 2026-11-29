@@ -68,6 +68,36 @@ Feature: Documentation sync from the Billing API source
     Given I open the Documentation Sync Console
     Then the Owner cell of POST /invoices shows "Not Found"
 
+  @ui @FR-13
+  Scenario: Not Found summary badge for the default source
+    Given I open the Documentation Sync Console
+    Then the header badge shows "1 field Not Found"
+
+  @ui @FR-13
+  Scenario: Badge shows zero when every field is present
+    Given every endpoint field in the source has a value
+    When I open the Documentation Sync Console
+    Then the header badge shows "0 fields Not Found"
+
+  @ui @FR-13
+  Scenario: Badge counts every Not Found field, including redacted secrets
+    Given the source has an empty summary, a null owner and a credential in auth
+    When I open the Documentation Sync Console
+    Then the header badge shows "3 fields Not Found"
+
+  @ui @FR-13
+  Scenario: Badge follows the table after a sync
+    Given I open the Documentation Sync Console
+    And the source is changed so that every field has a value
+    When I press "Sync now"
+    Then the header badge shows "0 fields Not Found"
+
+  @ui @FR-13
+  Scenario: Badge never shows a number when the endpoints cannot be read
+    Given the source is not valid JSON
+    When I open the Documentation Sync Console
+    Then the header badge shows "Not Found count unavailable"
+
   @ui @NFR-5
   Scenario: Source content is rendered as text, not HTML
     Given the source summary is "<img src=x onerror=alert(1)>"

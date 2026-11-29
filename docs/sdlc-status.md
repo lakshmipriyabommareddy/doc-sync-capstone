@@ -8,7 +8,7 @@ Approvals are recorded by the person, never by an agent. Status values: `pending
 | 2 | Architecture | `architect` | `docs/architecture.md` | SUP-33 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
 | 3 | Design review | `design-reviewer` | `docs/design-review.md` | SUP-34 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
 | 4 | Implementation plan | `planner` | `docs/impl-plan.md` | SUP-35 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
-| 5 | Implementation | `implementer` | code, tests, features, e2e | SUP-36, SUP-37, SUP-41 | pending | | |
+| 5 | Implementation | `implementer` | code, tests, features, e2e | SUP-36, SUP-37, SUP-41 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
 | 6 | Review | `code-reviewer` | `docs/review-report.md` | SUP-38 | pending | | |
 | 7 | Verify | `verifier` | `docs/verification-report.md` | SUP-42, SUP-40, SUP-43 | pending | | |
 | 8 | Pull request | `pr-author` | `docs/pull-request.md`, `CHANGELOG.md` | SUP-44 | pending | | |
