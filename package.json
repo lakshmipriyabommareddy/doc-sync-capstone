@@ -31,7 +31,8 @@
     "demo:restore": "node scripts/demo-reset.mjs --restore",
     "demo:reset:cursor": "node scripts/demo-reset.mjs --ticket=SUP-31",
     "hooks:off": "node scripts/hooks-toggle.mjs off",
-    "hooks:on": "node scripts/hooks-toggle.mjs on"
+    "hooks:on": "node scripts/hooks-toggle.mjs on",
+    "verify:cursor": "node scripts/verify-cursor.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0"
