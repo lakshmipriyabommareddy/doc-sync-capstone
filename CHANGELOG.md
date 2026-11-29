@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Not Found summary badge in the console header (`data-testid="not-found-badge"`): `0 fields`, `1 field` or `N fields Not Found`, counted from the `notFound` arrays of `GET /api/endpoints`; `Not Found count unavailable` when the endpoints cannot be read.
+- Five Gherkin scenarios and five Playwright tests for the badge (11 Playwright tests in total).
+- `npm run verify:cursor` and `npm run showcase`: timestamped reports of the Cursor setup, MCP results and test runs.
+- Cursor SDLC run documents for SUP-31 in `docs/`.
+
 ## 1.0.0
 
 ### Added
