@@ -5,7 +5,7 @@ Approvals are recorded by the person, never by an agent. Status values: `pending
 | # | Step | Agent | Artefact | Jira | Status | Approver | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Requirements | `requirements-analyst` | `docs/analysis.md`, `docs/requirements.md` | SUP-32 | approved | LakshmiPriya BommaReddy | 29 Nov 2026 |
-| 2 | Architecture | `architect` | `docs/architecture.md` | SUP-33 | pending | | |
+| 2 | Architecture | `architect` | `docs/architecture.md` | SUP-33 | awaiting approval | | |
 | 3 | Design review | `design-reviewer` | `docs/design-review.md` | SUP-34 | pending | | |
 | 4 | Implementation plan | `planner` | `docs/impl-plan.md` | SUP-35 | pending | | |
 | 5 | Implementation | `implementer` | code, tests, features, e2e | SUP-36, SUP-37, SUP-41 | pending | | |

@@ -1,38 +1,41 @@
-# High-Level Design
+# High-level design (Cursor run)
+
+Input: `docs/architecture.md`. Agent: `architect`.
+
+## Scope
+
+One Node.js process serves a local console and a REST API on `127.0.0.1`. The same sync core is used by the CLI. The source is a local JSON file; the output is `docs/API.md`.
 
 ## Context
 
-```mermaid
-flowchart LR
-  Maintainer([API maintainer]) -->|npm run sync| CLI
-  Maintainer -->|browser| Console[Web console]
-  Console -->|REST JSON| Server[HTTP server]
-  CLI --> Core[Sync core]
-  Server --> Core
-  Server --> History[(SQLite history)]
-  Core -->|read| Source[[sources/billing-api.json]]
-  Core -->|atomic write| Doc[[docs/API.md]]
-```
+| Actor or system | Interaction |
+| --- | --- |
+| Maintainer (browser) | Views endpoints, sees the Not Found badge, clicks Sync now, reads history |
+| Maintainer (terminal) | Runs `node src/cli.js` to regenerate `docs/API.md` |
+| `sources/billing-api.json` | Read only |
+| `docs/API.md` | Written atomically; the only output |
+| `data/history.sqlite` | Sync history; optional |
 
-## Building blocks
+## Main flows
 
-| Block | Responsibility | Requirements |
-| --- | --- | --- |
-| Sync core (`src/sync.js`, `redact.js`, `paths.js`, `quality.js`) | Load, validate, redact, render, write, verify | FR-1..FR-8 |
-| CLI (`src/cli.js`) | Command line wrapper with exit codes | FR-8 |
-| HTTP server (`src/server.js`) | REST API, static files, request hardening | FR-9, NFR-3 |
-| History (`src/history.js`, `db/schema.sql`) | Record each sync | FR-11 |
-| Web console (`web/`) | Display endpoints, trigger sync, show history | FR-10, NFR-5 |
-| Build and deploy (`scripts/`) | Package a `.tgz`, deploy and health-check locally | FR-12 |
-| Copilot harness (`.github/`, `scripts/hooks/`, `.mcp.json`) | Agents, skills, instructions, hooks and MCP access that drive the SDLC | SUP-9 |
+1. **Sync from the console:** the browser sends `POST /api/sync`; the server runs the sync queue, writes `docs/API.md`, runs the quality check, records the run, and returns the report.
+2. **Badge:** on page load the browser reads `GET /api/endpoints`, counts the `Not Found` cells (one per field), and shows `N field(s) Not Found` in the header.
+3. **Sync from the CLI:** same sync core, exit code 1 on error.
 
-## Key decisions
+## Quality attributes
 
-1. One sync core shared by the CLI and the server, so both behave identically.
-2. The server never accepts a source path; the output may only be `docs/*.md`.
-3. History is optional infrastructure: if SQLite is unavailable the console still works with in-memory history.
-4. Node.js standard library only at runtime.
+| Attribute | Approach |
+| --- | --- |
+| Safety | Loopback only, Host and Origin checks, no secret in output, no HTML rendering of source |
+| Correctness | Validation before write, atomic rename, quality check after write |
+| Traceability | Gherkin scenarios and tests per requirement (NFR-7) |
+| Portability | Node.js standard library; Windows path handling tested |
+| Simplicity | No framework, no build step for the console |
 
-## Deployment view
+## Risks
 
-`npm run build` packs `src/`, `web/`, `db/`, `sources/` into `dist/*.tgz`. `npm run deploy:local` extracts it into `.deploy/` and starts `node src/server.js` on `127.0.0.1:3000`, then checks `/api/health`.
+| Risk | Mitigation |
+| --- | --- |
+| `node:sqlite` unavailable on older Node | Dynamic import, memory fallback, documented limit |
+| Badge count disagrees with the table | Count is computed from the same `/api/endpoints` data the table uses; tested in Playwright |
+| Concurrent syncs overwrite each other | Promise queue serialises syncs |

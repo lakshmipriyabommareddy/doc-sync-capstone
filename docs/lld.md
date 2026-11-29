@@ -1,51 +1,57 @@
-# Low-Level Design
+# Low-level design (Cursor run)
 
-## Modules
+Input: `docs/architecture.md`, `docs/hld.md`. Agent: `architect`. No code is written in this step.
 
-| Module | Exports | Notes |
+## Module interfaces
+
+| Module | Export | Behaviour |
 | --- | --- | --- |
-| `src/errors.js` | `SyncError` | Expected failure; optional `status` used by the server |
-| `src/redact.js` | `NOT_FOUND`, `isEmpty`, `containsSecret`, `displayValue` | Single place that decides what may be shown |
-| `src/paths.js` | `repositoryRoot`, `resolveWithinRoot` | Real-path confinement of the deepest existing ancestor |
-| `src/sync.js` | `loadEndpoints`, `describeEndpoints`, `render`, `syncDocs`, constants | Source limit 1 MiB; temp file plus rename |
-| `src/quality.js` | `checkDocumentQuality` | Throws `SyncError` on any defect; returns `{ passed, endpointsChecked, notFoundCount }` |
-| `src/history.js` | `openHistory` | `{ mode, record, list, close }`; `mode` is `sqlite` or `memory` |
-| `src/server.js` | `createApp` | Returns `{ server, history, listen, close }` |
+| `src/redact.js` | `displayValue(value)` | Returns the value as safe text, or `Not Found` for missing, null, empty, whitespace-only, non-string or secret values. Keeps allow-listed phrases such as `Bearer token required`. |
+| `src/paths.js` | `resolveWithinRoot(relPath, root)` | Rejects URLs; resolves the deepest existing ancestor with `realpath`; throws `SyncError` if outside the root. |
+| `src/sync.js` | `loadSource(path)`, `describeEndpoints(source)`, `renderDocument(endpoints)`, `syncDocument({ source, out })` | Validates the source, returns endpoints in source order, renders Markdown (empty list gives `No endpoints are defined.`), writes atomically (temp file in the same folder, then rename). |
+| `src/quality.js` | `checkDocument(outPath, source)` | Re-reads the output; checks headings, endpoint rows and absence of secrets. |
+| `src/history.js` | `openHistory(options)`, `recordRun(run)`, `listRuns(limit)` | SQLite table `sync_runs`; keeps the newest 500 rows; memory array as fallback. Stores sanitised messages only. |
+| `src/server.js` | `createServer(options)` | Routes listed in `docs/architecture.md`; loopback bind; Host and Origin checks; 4 KiB body cap; sync queue. |
+| `src/cli.js` | `main(argv)` | Parses `<source> --out <file> [--verify-only]`; exit 1 on `SyncError`. |
+| `web/app.js` | `render(endpoints)`, `updateNotFoundBadge(endpoints)` | Builds the table with `textContent`; `updateNotFoundBadge` counts cells whose text is `Not Found` and sets the badge text. |
 
-## Sync algorithm
+## Data shapes
 
-1. Resolve source and destination inside the repository root; reject URLs and symlink escapes.
-2. Reject a missing, oversized, empty, non-JSON or wrongly shaped source (`endpoints` must be an array of objects).
-3. Reject a destination equal to the source or a directory.
-4. For each endpoint and each of `method`, `path`, `summary`, `auth`, `owner`: `displayValue(value)` returns `Not Found` for non-strings, empty strings and credential-like text, otherwise the trimmed single-line text.
-5. Render Markdown, write `output.<pid>.<time>.tmp`, rename over the destination, remove the temp file on failure.
-6. `checkDocumentQuality` re-reads the file and checks the heading, every endpoint and field line, secrets and placeholders.
+Endpoint (source): `{ method, path, summary, auth, owner }`, values may be missing or null.
 
-## REST API
+Endpoint (documented): the same five keys, each a safe string (possibly `Not Found`).
 
-| Method and path | Success | Errors |
-| --- | --- | --- |
-| `GET /api/health` | `200 {status:"ok"}` | |
-| `GET /api/endpoints` | `200 {endpoints:[{method,path,summary,auth,owner,notFound[]}]}` | `400` invalid source |
-| `GET /api/api-md` | `200 text/markdown` | `404` not generated yet |
-| `GET /api/history` | `200 {mode, runs:[{id,startedAt,status,endpoints,notFound,error}]}` | |
-| `POST /api/sync` body `{}` or `{out:"docs/x.md"}` | `200 {passed,endpointsChecked,notFoundCount}` | `400` invalid body, source or output; `403` Host/Origin; `415` content type |
+Sync report: `{ status: 'ok' | 'error', endpoints: number, notFound: number, message: string, time: ISO string }`.
 
-Order of checks for `POST`: Host, Origin, Content-Type, body size (4 KiB), JSON shape, output path, then the sync inside a serial queue.
+## Not Found badge (FR-13)
 
-## Data model
+- Element: `<span data-testid="not-found-badge">` in the header of `web/index.html`.
+- Source of truth: the array returned by `GET /api/endpoints`.
+- Count: number of endpoint fields whose documented value is `Not Found`; for the default source this is 1 (the `owner` of `POST /invoices`).
+- Text: `1 field Not Found` (singular) or `N fields Not Found` (plural); `0 fields Not Found` when there are none.
+- Updated after each page load and after each successful sync.
+- Written with `textContent` only (NFR-5).
 
-```sql
-sync_runs(id INTEGER PK, started_at TEXT, status 'ok'|'error', endpoints INTEGER, not_found INTEGER, error TEXT)
-```
+## Sequence: Sync now
 
-## UI states
+1. `app.js` posts `POST /api/sync` with a JSON body and the default paths.
+2. `server.js` checks Host, Origin and Content-Type, then enqueues the sync.
+3. `sync.js` runs `loadSource`, `describeEndpoints`, `renderDocument`, `syncDocument`.
+4. `quality.js` checks the output.
+5. `history.js` records the run.
+6. Server returns the report; `app.js` shows success or the error, refreshes the table, preview, history and badge.
 
-| State | Behaviour |
+## Error mapping
+
+| Condition | Result |
 | --- | --- |
-| Loading | Tables empty until the three requests return |
-| Empty list | "No endpoints are defined." |
-| Source error | `#endpoints-error` shows the message; table empty |
-| Syncing | Button disabled, status "Syncing..." |
-| Success | Green status, tables and preview refreshed |
-| Failure | Red status "Sync failed: ...", history shows an `error` row |
+| Missing, malformed, empty, oversized or wrong-shape source | `SyncError` → HTTP 400 / CLI exit 1; old `docs/API.md` kept |
+| Destination outside `docs/` or equal to the source | `SyncError` → HTTP 400 / CLI exit 1 |
+| SQLite unavailable | Memory history; sync still succeeds |
+| Any other error | HTTP 500 with a generic message; details go to the server log only |
+
+## Tests planned for step 5
+
+- Unit: `redact.js` (each secret pattern and allow-list phrase), `paths.js` (URL, symlink, traversal), `sync.js` (order, empty list, bad sources, atomic write).
+- Integration: CLI exit codes; server routes and security headers.
+- Playwright: badge text `1 field Not Found`, Sync now success and error, history row.

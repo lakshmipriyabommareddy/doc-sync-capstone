@@ -1,47 +1,59 @@
-# Wireframes
+# Wireframes (Cursor run)
 
-Implemented screen (captured from the running console):
+Input: `docs/lld.md`. Agent: `architect`. Text wireframes for the browser console at `http://127.0.0.1:3000`.
 
-![Documentation Sync Console](images/console.png)
+## Main screen (default source, after load)
 
-## Layout
-
-```text
-+--------------------------------------------------------------+
-| Documentation Sync Console                      [ Sync now ] |
-| Billing API reference generated from sources/billing-api.json|
-+--------------------------------------------------------------+
-| Sync complete: 2 endpoint(s) checked, 1 Not Found.           |
-|                                                              |
-| Endpoints                                                    |
-| +--------+-----------+-----------------+-------+-----------+ |
-| | METHOD | PATH      | SUMMARY         | AUTH  | OWNER     | |
-| | GET    | /invoices | List invoices.. | Bearer| billing.. | |
-| | POST   | /invoices | Create invoice  | Bearer| Not Found | |
-| +--------+-----------+-----------------+-------+-----------+ |
-|                                                              |
-| Generated docs/API.md                                        |
-| +----------------------------------------------------------+ |
-| | # Billing API ...                                        | |
-| +----------------------------------------------------------+ |
-|                                                              |
-| Recent syncs (sqlite)                                        |
-| TIME              STATUS  ENDPOINTS  NOT FOUND  ERROR        |
-+--------------------------------------------------------------+
+```
++--------------------------------------------------------------------------+
+| Billing API documentation sync                [ 1 field Not Found ]      |  <- header, data-testid="not-found-badge"
++--------------------------------------------------------------------------+
+| Source: sources/billing-api.json     Output: docs/API.md                 |
+|                                                    [ Sync now ]          |
+|  Status: Synced 2 endpoints, 1 Not Found at 29 Nov 2026, 20:40 IST       |  <- success message (role="status")
++--------------------------------------------------------------------------+
+| Endpoints                                                                |
+| Method | Path       | Summary                         | Auth                  | Owner      |
+| GET    | /invoices  | List invoices for the auth...   | Bearer token required | billing-team |
+| POST   | /invoices  | Create an invoice               | Bearer token required | Not Found  |  <- Not Found cell highlighted
++--------------------------------------------------------------------------+
+| Markdown preview (docs/API.md)                                           |
+| # Billing API                                                            |
+| ## GET /invoices                                                         |
+| ...                                                                      |
++--------------------------------------------------------------------------+
+| Recent syncs                                                             |
+| Time                  | Status | Endpoints | Not Found | Message         |
+| 29 Nov 2026, 20:40    | ok     | 2         | 1         |                 |
++--------------------------------------------------------------------------+
 ```
 
-## Interaction
+## Error state (bad source)
 
-```mermaid
-stateDiagram-v2
-  [*] --> Idle
-  Idle --> Syncing: press Sync now
-  Syncing --> Success: 200
-  Syncing --> Failure: 4xx / 5xx
-  Success --> Idle: refresh tables
-  Failure --> Idle: refresh tables
+```
++--------------------------------------------------------------------------+
+| Billing API documentation sync                [ 1 field Not Found ]      |
++--------------------------------------------------------------------------+
+|                                                    [ Sync now ]          |
+|  Error (role="alert"): Source file is missing or not valid JSON.          |
+|  docs/API.md was not changed.                                            |
++--------------------------------------------------------------------------+
+| Recent syncs: new row with status "error" and the sanitised message       |
++--------------------------------------------------------------------------+
 ```
 
-## Accessibility
+## Empty source (no endpoints)
 
-Status uses `role="status"`, source errors use `role="alert"`, the button is keyboard focusable with a visible focus ring, and a Not Found cell is distinguished by text as well as colour.
+```
+| Endpoints: No endpoints are defined.                                     |
+| Badge: [ 0 fields Not Found ]                                            |
+```
+
+## Rules shown on screen
+
+| Element | Rule |
+| --- | --- |
+| Badge | Counts `Not Found` cells in the endpoints table; singular "1 field" and plural "N fields". |
+| Not Found cells | Highlighted with a visible style and the text `Not Found`; never empty. |
+| Sync now | Disabled while a sync runs; success and error use different text and colour. |
+| Source text | Shown as text only, never as HTML. |
