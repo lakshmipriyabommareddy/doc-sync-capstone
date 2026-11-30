@@ -180,7 +180,7 @@ The build writes `dist/agentic-sdlc-doc-sync-1.0.0.tgz` and records its sha256. 
 | 4 | `91c49f8343741cca6964bd53b392a4efc1f0407b88c73b8d915f422463802970` | `docs/verification-report.md`, `docs/pull-request.md` (commit `cf414ac`) | 29 Nov, 8:57 PM (step 7) | The Not Found badge, the tests and the review report were added. |
 | 5 | `02d17eb7d8c4979ec6b277b4520e20580b5a849f873299f0c42e68bd16ceeb2d` | `docs/cursor-showcase.md`, `docs/verification/github-main-report.md`, `docs/verification/github-run-20261129T165127Z/npm-build.txt` | 29 Nov, 8:58 PM and again on the GitHub `main` run, 10:21 PM | The changelog was updated in step 8. The same value on a fresh clone of GitHub `main` shows the build is reproducible. |
 
-For the demo, quote #5. It is the current value, and it matched on a fresh clone of `main`. Do not change the briefing again, but note that no checksum was ever edited by hand: each one was printed by `npm run build`.
+For the demo, quote #5. It is the current value, and it matched on a fresh clone of `main`. No checksum was edited by hand. Each one was printed by `npm run build`.
 
 ## 11. Challenges we faced (and what we did)
 
