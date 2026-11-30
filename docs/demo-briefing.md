@@ -154,18 +154,33 @@ Live MCP results (also in `docs/verification/mcp-live-results.json`):
 
 ## 10. The timeline of the Cursor run (29 Nov 2026, IST)
 
-Times are IST and approximate, taken from the session log.
+Times are IST (29 Nov 2026), converted from the commit timestamps, which are stored in UTC.
 
-| Time (29 Nov 2026, IST) | What happened |
+| Time (IST) | What happened |
 | --- | --- |
-| About 7:20 AM | Cursor checks: the `npm run verify:cursor` report was saved with a timestamp. The Atlassian read of `SUP-31` worked. |
-| About 8:10 PM | Step 1 started. The questionnaire was cancelled, so the recommended answers were used as assumptions. |
-| About 8:34 PM | Step 1 approved by the user in their name. |
-| About 8:47 PM to 8:54 PM | Steps 2 to 4 ran. The user approved steps 2 to 8 in one message ("take all as approved and proceed"). Each step was still run and checked. |
-| About 9:00 PM | Step 5: the badge was built test-first. Five browser tests failed first, then all eleven passed. |
-| About 9:15 PM to 9:30 PM | Step 6 code review (twelve probes, no must-fix findings), step 7 verification and build, step 8 pull request description and changelog. |
-| About 9:50 PM to 10:20 PM | GitHub: the first push attempts failed, then the access was granted and the branch was pushed. The repository's `main` held an older Python version. The user chose to replace it. The old `main` was kept as `archive/python-main`. |
-| About 10:21 PM | The GitHub `main` run passed all checks (commit `8d9c011`). |
+| 8:10 PM | Cursor setup verification saved (commit `4cc986f`). |
+| 8:13 PM | Step 1 requirements written (`e46999a`). The questionnaire was cancelled, so the recommended answers were used as assumptions. |
+| 8:34 PM | Step 1 approved by the user in their name (`323b40c`). |
+| 8:35 PM | Step 2 architecture written (`9f533c5`). |
+| 8:52 PM to 8:54 PM | Showcase generator added (`efface4`). The user approved steps 2 to 8 in one message ("take all as approved and proceed"), and steps 3 and 4 were recorded (`380ee31`). |
+| 8:56 PM to 8:58 PM | Step 5 badge built test-first: five browser tests failed first, then all eleven passed (`f8982d8`). Step 6 review (`b9ab43b`), steps 7 and 8 (`cf414ac`) and the final showcase (`a5086c6`) followed within two minutes. |
+| 9:30 PM | Pull request delivered as a patch, Jira transitions recorded (`303fbab`). |
+| About 9:50 PM to 10:20 PM | GitHub: the first push attempts failed, then access was granted and the branch was pushed. The repository's `main` held an older Python version, so it was saved as `archive/python-main` and replaced. |
+| 10:21 PM | Verification outputs from the GitHub `main` run saved (`8d9c011`). |
+
+## 10a. Checksums that changed
+
+The build writes `dist/agentic-sdlc-doc-sync-1.0.0.tgz` and records its sha256. The value changed each time the packaged files changed. Times are IST.
+
+| # | sha256 of the tarball | Recorded in | When | Why it changed |
+| --- | --- | --- | --- | --- |
+| 1 | `7ec2fe65f1c4cc42c10159340a3c699b2a3dd1908ab2de4eb9ccebe098dcfe84` | `docs/previous-run/verification-report.md` and `pull-request.md` | 27 Nov, 8:53 PM (SUP-1, Copilot run) | First build of the project, before the Cursor run. |
+| 2 | `85d76ef544df7134cc34892836351b45549c324e14d4a7508b884175956e2118` | `docs/verification/npm-build.txt`, `docs/previous-run/verification-report.md` (line 60) | 29 Nov, 8:10 PM (commit `4cc986f`) | Cursor setup verification. The Windows build fix (`npm pack` through Node), the symlink test change and the verify script were added. |
+| 3 | `1928063ec67de57b3b948ead651d59d90c7e7d3ee75463d0c9933669b490a60d` | `docs/cursor-showcase.md` at commit `efface4` | 29 Nov, 8:52 PM | First showcase run, after the architecture and plan documents were added. |
+| 4 | `91c49f8343741cca6964bd53b392a4efc1f0407b88c73b8d915f422463802970` | `docs/verification-report.md`, `docs/pull-request.md` (commit `cf414ac`) | 29 Nov, 8:57 PM (step 7) | The Not Found badge, the tests and the review report were added. |
+| 5 | `02d17eb7d8c4979ec6b277b4520e20580b5a849f873299f0c42e68bd16ceeb2d` | `docs/cursor-showcase.md`, `docs/verification/github-main-report.md`, `docs/verification/github-run-20261129T165127Z/npm-build.txt` | 29 Nov, 8:58 PM and again on the GitHub `main` run, 10:21 PM | The changelog was updated in step 8. The same value on a fresh clone of GitHub `main` shows the build is reproducible. |
+
+For the demo, quote #5. It is the current value, and it matched on a fresh clone of `main`. Do not change the briefing again, but note that no checksum was ever edited by hand: each one was printed by `npm run build`.
 
 ## 11. Challenges we faced (and what we did)
 
@@ -188,7 +203,7 @@ Be open about these in the demo. They show the process working, not failing.
 | 13 | Pushing to GitHub failed at first | The bundle clone ran in the wrong folder, so the branch did not exist when the push ran. Then the repository reported that it was not accessible. | Found the bundle file, cloned again, and once access was granted, pushed the branch. |
 | 14 | The repository already had history | `main` held an older Python version, with a different history, so the branches could not be compared. | Did not force anything. Saved the old `main` as `archive/python-main`, then replaced `main` with the Node.js project after the decision to remove Python. |
 | 15 | Cursor extension confusion | A third-party VS Code extension called CursorCode hung on "thinking". | Reloaded the window and used the terminal for the checks. It is not the Cursor app. |
-| 16 | Build checksum changed | The step 7 build recorded sha `91c49f83...`. The changelog was updated in step 8, and it is inside the tarball, so the checksum changed. | The latest tarball sha is `02d17eb7d8c4979ec6b277b4520e20580b5a849f873299f0c42e68bd16ceeb2d`. Both values are in the reports, with the reason. |
+| 16 | Build checksum changed | The step 7 build recorded sha `91c49f83...` (all five values are in section 10a). The changelog was updated in step 8, and it is inside the tarball, so the checksum changed. | The latest tarball sha is `02d17eb7d8c4979ec6b277b4520e20580b5a849f873299f0c42e68bd16ceeb2d`. Both values are in the reports, with the reason. |
 | 17 | Approval was not individual for steps 2 to 8 | The user approved them in one message. | Recorded it honestly in `docs/sdlc-status.md`. Each step was still executed and checked. |
 
 ## 12. Live demo script (about 15 minutes)
