@@ -17,7 +17,7 @@ Requires Node.js 22.5 or newer.
 ```bash
 npm run sync                  # generate docs/API.md
 npm start                     # console on http://127.0.0.1:3000
-npm test                      # 40 unit and integration tests
+npm test                      # 53 unit and integration tests
 npx playwright install chromium && npm install && npm run test:e2e
 npm run build                 # tests + dist/agentic-sdlc-doc-sync-1.0.0.tgz
 npm run deploy:local          # extract to .deploy/ and serve with a health check
@@ -43,6 +43,15 @@ npm run stop:local
 2. Start the MCP servers `atlassian` and `github` (Chat, Tools, MCP) and sign in. Confluence tools work only if Confluence is enabled on your Atlassian site.
 3. Run the prompt `/run-sdlc` and enter the Jira key, or pick the `sdlc-orchestrator` agent.
 4. After each step, review the artefact and answer "approve step N, <your name>". Progress is in `docs/sdlc-status.md`.
+
+## Running the SDLC with CodeMie CLI (Claude Code)
+
+1. Install CodeMie CLI, run `codemie setup` (profile `work-coding`, model `claude-sonnet-4-6`) and `codemie install claude --supported`.
+2. From this folder, run `codemie-claude`. The project memory is in `CLAUDE.md`; the subagents, skills and slash commands are in `.claude/`.
+3. Run `/run-sdlc SUP-1`, and approve each step with `/approve-step <n>`.
+4. Hooks in `.claude/settings.json` apply the same guards as the Copilot hooks. After editing `.github/agents/` or `.github/skills/`, run `npm run sync:claude`.
+
+Step-by-step demo: `docs/codemie-demo.md`.
 
 ## Security notes
 
