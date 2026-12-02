@@ -17,7 +17,7 @@ Human gates, from `docs/sdlc-status.md`:
 | 5 | Implementation | approved | Bomma Reddy Lakshmi Priya | 2026-12-02 |
 | 6 | Review | approved | Bomma Reddy Lakshmi Priya | 2026-12-02 |
 | 7 | Verify | approved | Bomma Reddy Lakshmi Priya | 2026-12-02 |
-| 8 | Pull request | pending | | |
+| 8 | Pull request | approved | Bomma Reddy Lakshmi Priya | 2026-12-02 |
 
 ## Changes Made
 
