@@ -1,0 +1,11 @@
+2026-12-02T11:01:43Z
+
+> agentic-sdlc-doc-sync@1.0.0 sync
+> node src/cli.js sources/billing-api.json --out docs/API.md
+
+{
+  "passed": true,
+  "endpointsChecked": 2,
+  "notFoundCount": 1
+}
+exit=0

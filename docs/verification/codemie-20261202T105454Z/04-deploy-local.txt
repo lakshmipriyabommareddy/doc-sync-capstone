@@ -1,0 +1,12 @@
+2026-12-02T10:55:26Z
+
+> agentic-sdlc-doc-sync@1.0.0 deploy:local
+> node scripts/deploy-local.mjs
+
+Cannot extract artefact: tar (child): Cannot connect to C: resolve failed
+
+gzip: stdin: unexpected end of file
+tar: Child returned status 128
+tar: Error is not recoverable: exiting now
+
+exit=1

@@ -1,0 +1,78 @@
+2026-12-02T10:54:54Z
+
+> agentic-sdlc-doc-sync@1.0.0 test
+> node --test "test/*.test.js"
+
+✔ Claude settings register the three hook events and point at the Claude handler (0.9425ms)
+✔ Claude project memory imports the shared instructions (0.9611ms)
+✔ the 11 agents and 5 skills are generated and current (77.8373ms)
+✔ generated agents have the frontmatter Claude Code needs (1.0522ms)
+✔ slash commands take the ticket or step as an argument (0.2066ms)
+✔ project MCP config reads the GitHub token from the environment, not from the file (0.2541ms)
+✔ DR-6: MCP server URLs are pinned (0.5709ms)
+✔ NFR-1: package.json has no dependencies key (0.2097ms)
+✔ F-2: --check does not report a CRLF working copy of a generated file as stale (115.729ms)
+✔ ordinary tool calls are allowed (148.9514ms)
+✔ credentials in tool input are denied with the Claude envelope (71.2478ms)
+✔ edits to hook and Claude settings files are denied, reads are allowed (269.1656ms)
+✔ force pushes are denied (128.5913ms)
+✔ malformed or empty input fails open (127.9415ms)
+✔ SessionStart adds the gate status to the context (66.1216ms)
+✔ PostToolUse appends an audit line in the project folder (61.8264ms)
+✔ DR-5: the short force flag on a push is denied and a normal push is allowed (192.4999ms)
+✔ cli writes the document and exits 0 (86.6442ms)
+✔ cli exits 1 with a clear message on bad input (81.471ms)
+✔ cli --verify-only checks without writing (233.2855ms)
+✔ FR-8: an unknown option exits 2 with a message that names no file content (73.1169ms)
+✔ F-3: an unknown option never echoes the value typed after the equals sign (68.8512ms)
+✔ memory fallback records newest first (D8) (1.7542ms)
+✔ sqlite history persists across opens (12.9311ms)
+✔ an unusable database path falls back to memory (1.6703ms)
+✔ review F3: history keeps only the most recent 500 runs (0.5169ms)
+✔ review F3: sqlite history is pruned too (1136.3491ms)
+✔ ordinary tool calls are allowed (148.4523ms)
+✔ credentials in tool arguments are denied (201.8249ms)
+✔ hook files cannot be edited, but can be read (208.9047ms)
+✔ force pushes are denied (63.6689ms)
+✔ malformed or empty input fails open (131.8524ms)
+✔ paths inside the root resolve (3.0944ms)
+✔ traversal, absolute outside paths and URLs are rejected (3.689ms)
+✔ a symlink or junction leaving the repository is rejected (D5, DR-8) (4.3035ms)
+✔ missing values become Not Found (0.4613ms)
+✔ descriptive auth text is kept (D4) (0.2477ms)
+✔ secrets are never displayed (D4) (0.5681ms)
+✔ newlines are flattened (0.0563ms)
+✔ health, endpoints and security headers (23.8535ms)
+✔ sync writes docs/API.md, records history and passes the quality check (14.9231ms)
+✔ D2: POST requires JSON content type, local Host and same Origin (7.467ms)
+✔ D1: the output can only be a .md file under docs/ (9.8763ms)
+✔ a request cannot choose the source file (5.0679ms)
+✔ malformed bodies are rejected (2.0319ms)
+✔ D6: concurrent syncs all succeed and leave a valid document (31.9034ms)
+✔ D7: static files stay inside web/ (4.4134ms)
+✔ D10: a broken source returns a sanitised error and is logged (2.7199ms)
+✔ review F1: GET requests with a foreign Host header are refused (DNS rebinding) (4.0619ms)
+✔ review F2: a hand-written document is never overwritten (9.1193ms)
+✔ DR-11: a malformed Origin is refused with 403 and nothing is written (0.9767ms)
+✔ DR-8: a valid JSON body over the 4096 byte cap is refused as too large (0.7696ms)
+✔ DR-8: a sibling file next to the web directory is not served through an encoded parent path (12.3568ms)
+✔ generates the document with all five fields (5.6562ms)
+✔ missing and empty fields are written as Not Found (5.2458ms)
+✔ empty endpoint list produces the status line (4.1585ms)
+✔ secrets in the source never reach the document (4.6685ms)
+✔ invalid sources fail with a SyncError and leave no output (12.0629ms)
+✔ oversized source is rejected (D9) (5.4149ms)
+✔ destination cannot be the source file or a directory (3.2781ms)
+✔ failed sync keeps the previous document and leaves no temp files (D6) (5.7836ms)
+✔ quality check fails for a tampered document (4.9888ms)
+✔ a heading that joins two clean fields into a secret is refused before the write (DR-7) (4.7905ms)
+✔ two runs on the same source give byte-identical files (NFR-6) (5.3251ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1263.8152
+exit=0

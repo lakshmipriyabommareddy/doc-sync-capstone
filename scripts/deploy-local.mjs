@@ -2,6 +2,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractCommand } from './tar-args.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -18,7 +19,8 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 
 fs.rmSync(target, { recursive: true, force: true });
 fs.mkdirSync(target, { recursive: true });
-const extract = spawnSync('tar', ['-xzf', path.join(dist, manifest.artefact), '-C', target, '--strip-components=1']);
+const tar = extractCommand(root, path.join(dist, manifest.artefact), target);
+const extract = spawnSync('tar', tar.args, { cwd: tar.cwd });
 if (extract.status !== 0) {
   process.stderr.write(`Cannot extract artefact: ${extract.stderr}\n`);
   process.exit(1);

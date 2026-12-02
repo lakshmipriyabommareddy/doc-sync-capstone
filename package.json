@@ -27,6 +27,8 @@
     "deploy:local": "node scripts/deploy-local.mjs",
     "stop:local": "node scripts/stop-local.mjs",
     "sync:cursor": "node scripts/sync-cursor-agents.mjs",
+    "sync:claude": "node scripts/sync-claude.mjs",
+    "check:claude": "node scripts/sync-claude.mjs --check",
     "demo:reset": "node scripts/demo-reset.mjs --ticket=SUP-1",
     "demo:restore": "node scripts/demo-reset.mjs --restore",
     "demo:reset:cursor": "node scripts/demo-reset.mjs --ticket=SUP-31",

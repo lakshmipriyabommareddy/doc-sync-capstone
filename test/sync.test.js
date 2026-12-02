@@ -110,3 +110,31 @@ test('quality check fails for a tampered document', () => {
     cleanup(root);
   }
 });
+
+test('a heading that joins two clean fields into a secret is refused before the write (DR-7)', () => {
+  const root = makeRepo();
+  try {
+    syncDocs('sources/billing-api.json', 'docs/API.md', { root });
+    const before = read(root);
+    const method = ['Bear', 'er'].join('');
+    const endpoint = { method, path: 'abc123', summary: 's', auth: 'none', owner: 'team' };
+    fs.writeFileSync(path.join(root, 'sources', 'billing-api.json'), JSON.stringify({ endpoints: [endpoint] }));
+    assert.throws(() => syncDocs('sources/billing-api.json', 'docs/API.md', { root }), SyncError);
+    assert.equal(read(root), before);
+    assert.deepEqual(fs.readdirSync(path.join(root, 'docs')), ['API.md']);
+  } finally {
+    cleanup(root);
+  }
+});
+
+test('two runs on the same source give byte-identical files (NFR-6)', () => {
+  const root = makeRepo();
+  try {
+    syncDocs('sources/billing-api.json', 'docs/API.md', { root });
+    const first = fs.readFileSync(path.join(root, 'docs', 'API.md'));
+    syncDocs('sources/billing-api.json', 'docs/API.md', { root });
+    assert.ok(first.equals(fs.readFileSync(path.join(root, 'docs', 'API.md'))));
+  } finally {
+    cleanup(root);
+  }
+});

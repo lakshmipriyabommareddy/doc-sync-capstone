@@ -5,6 +5,12 @@ import { containsSecret, NOT_FOUND } from './redact.js';
 import { describeEndpoints, EMPTY_STATUS_LINE, loadEndpoints, REQUIRED_FIELDS } from './sync.js';
 
 const PLACEHOLDER = /\b(TODO|TBD|FIXME)\b/;
+/** Shared line check: the value after a field label, or the whole line. */
+export function lineContainsSecret(line) {
+  const value = line.includes(':** ') ? line.split(':** ').slice(1).join(':** ') : line;
+  return containsSecret(value);
+}
+
 const title = (field) => field.charAt(0).toUpperCase() + field.slice(1);
 
 /** Verify that the generated Markdown faithfully reflects the source. */
@@ -23,8 +29,7 @@ export function checkDocumentQuality(
   if (content.trim() === '') throw new SyncError('Generated output is empty');
   if (!content.startsWith('# Billing API')) throw new SyncError("Generated output must begin with '# Billing API'");
   for (const line of content.split(/\r?\n/)) {
-    const value = line.includes(':** ') ? line.split(':** ').slice(1).join(':** ') : line;
-    if (containsSecret(value)) throw new SyncError('Generated output contains a secret pattern');
+    if (lineContainsSecret(line)) throw new SyncError('Generated output contains a secret pattern');
   }
   if (PLACEHOLDER.test(content)) throw new SyncError('Generated output contains placeholder markers (TODO/TBD/FIXME)');
 

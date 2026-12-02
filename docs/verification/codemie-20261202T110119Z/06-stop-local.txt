@@ -1,0 +1,7 @@
+2026-12-02T11:01:42Z
+
+> agentic-sdlc-doc-sync@1.0.0 stop:local
+> node scripts/stop-local.mjs
+
+Stopped local deployment.
+exit=0

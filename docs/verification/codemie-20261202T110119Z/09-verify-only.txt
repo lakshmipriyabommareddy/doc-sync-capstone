@@ -1,0 +1,7 @@
+2026-12-02T11:01:44Z
+{
+  "passed": true,
+  "endpointsChecked": 2,
+  "notFoundCount": 1
+}
+exit=0

@@ -84,8 +84,16 @@ export async function createApp({ root, webDir: webDirectory = path.join(APP_DIR
   function assertSameOriginJsonPost(req) {
     const hosts = allowedHosts();
     const origin = req.headers.origin;
-    if (origin !== undefined && !hosts.has(new URL(origin).host)) {
-      throw Object.assign(new SyncError('Origin not allowed'), { status: 403 });
+    if (origin !== undefined) {
+      let originHost = null;
+      try {
+        originHost = new URL(origin).host;
+      } catch {
+        originHost = null;
+      }
+      if (originHost === null || !hosts.has(originHost)) {
+        throw Object.assign(new SyncError('Origin not allowed'), { status: 403 });
+      }
     }
     const type = (req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
     if (type !== 'application/json') {
