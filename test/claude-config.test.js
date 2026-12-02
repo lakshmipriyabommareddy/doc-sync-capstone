@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -49,4 +50,31 @@ test('project MCP config reads the GitHub token from the environment, not from t
   const mcp = JSON.parse(read('.mcp.json'));
   assert.equal(mcp.mcpServers.github.headers.Authorization, 'Bearer ${GITHUB_PAT}');
   assert.doesNotMatch(read('.mcp.json'), /ghp_|github_pat_/);
+});
+
+test('DR-6: MCP server URLs are pinned', () => {
+  const mcp = JSON.parse(read('.mcp.json'));
+  assert.equal(mcp.mcpServers.atlassian.url, 'https://mcp.atlassian.com/v2/mcp');
+  assert.equal(mcp.mcpServers.github.url, 'https://api.githubcopilot.com/mcp/');
+  assert.deepEqual(Object.keys(mcp.mcpServers).sort(), ['atlassian', 'github']);
+});
+
+test('NFR-1: package.json has no dependencies key', () => {
+  assert.equal('dependencies' in JSON.parse(read('package.json')), false);
+});
+
+test('F-2: --check does not report a CRLF working copy of a generated file as stale', () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-check-'));
+  try {
+    for (const rel of ['.github/agents', '.github/skills', '.claude/agents', '.claude/skills', 'scripts/sync-claude.mjs']) {
+      fs.cpSync(path.join(root, rel), path.join(temp, rel), { recursive: true });
+    }
+    const target = path.join(temp, '.claude', 'agents', 'architect.md');
+    fs.writeFileSync(target, fs.readFileSync(target, 'utf8').replace(/\r?\n/g, '\r\n'));
+    assert.ok(fs.readFileSync(target, 'utf8').includes('\r\n'));
+    const check = spawnSync(process.execPath, [path.join(temp, 'scripts', 'sync-claude.mjs'), '--check'], { encoding: 'utf8' });
+    assert.equal(check.status, 0, check.stderr);
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
 });

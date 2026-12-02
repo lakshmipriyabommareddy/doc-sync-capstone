@@ -1,0 +1,18 @@
+2026-12-02T11:01:44Z
+
+📋 Profile Status:
+
+
+Profile      │ work-coding (Active)
+Provider     │ ai-run-sso
+Model        │ claude-sonnet-5-5[1m] (CODEMIE_MODEL from shell env overrides profile: claude-sonnet-5-5)
+CodeMie URL  │ https://codemie.lab.epam.com
+Project      │ lakshmipriya_bommareddy@epam.com
+Auth Status  │ ✓ Authenticated
+API URL      │ https://codemie.lab.epam.com/code-assistant-api
+
+
+  Configuration (source: global ~/.codemie/)
+  Use --show-sources to see detailed source attribution
+
+exit=0

@@ -16,6 +16,7 @@ const TOOL_MAP = {
   agent: ['Task'],
 };
 const outputs = new Map();
+const toLf = (text) => text.replace(/\r\n?/g, '\n');
 
 function frontmatter(text, file) {
   const match = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -53,12 +54,12 @@ function agentFile(file, text) {
 
 const agentSource = path.join(root, '.github', 'agents');
 for (const file of fs.readdirSync(agentSource).filter((f) => f.endsWith('.agent.md')).sort()) {
-  agentFile(file, fs.readFileSync(path.join(agentSource, file), 'utf8'));
+  agentFile(file, toLf(fs.readFileSync(path.join(agentSource, file), 'utf8')));
 }
 
 const skillSource = path.join(root, '.github', 'skills');
 for (const skill of fs.readdirSync(skillSource, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {
-  const text = fs.readFileSync(path.join(skillSource, skill, 'SKILL.md'), 'utf8');
+  const text = toLf(fs.readFileSync(path.join(skillSource, skill, 'SKILL.md'), 'utf8'));
   const { fields } = frontmatter(text, `${skill}/SKILL.md`);
   if (!fields.name || !fields.description) throw new Error(`Skill ${skill} needs name and description`);
   outputs.set(path.join('.claude', 'skills', skill, 'SKILL.md'), text);
@@ -67,13 +68,13 @@ for (const skill of fs.readdirSync(skillSource, { withFileTypes: true }).filter(
 let stale = [];
 for (const [rel, content] of outputs) {
   const full = path.join(root, rel);
-  const current = fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : null;
+  const current = fs.existsSync(full) ? toLf(fs.readFileSync(full, 'utf8')) : null;
   if (checkOnly) {
     if (current !== content) stale.push(rel);
     continue;
   }
   fs.mkdirSync(path.dirname(full), { recursive: true });
-  fs.writeFileSync(full, content);
+  fs.writeFileSync(full, toLf(content));
 }
 
 if (checkOnly) {

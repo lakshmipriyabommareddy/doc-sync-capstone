@@ -1,0 +1,10 @@
+2026-12-02T10:55:09Z
+
+> agentic-sdlc-doc-sync@1.0.0 build
+> node scripts/build.mjs
+
+syntax ok: 9 files
+unit and integration tests ok
+artefact: dist/agentic-sdlc-doc-sync-1.0.0.tgz
+sha256: 5f3e43910f121be86e1ac75636128d336da317d4ed57ef3ee482140675f590c3
+exit=0

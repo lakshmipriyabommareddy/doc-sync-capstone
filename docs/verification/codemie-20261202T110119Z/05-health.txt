@@ -1,0 +1,4 @@
+2026-12-02T11:01:42Z
+{"status":"ok"}
+HTTP_STATUS=200
+curl exit=0

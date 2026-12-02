@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### SUP-46
+- Added: DR-7 pre-write secret scan in `src/sync.js` and `src/quality.js`; the document is checked before it is written.
+- Security: DR-11, a malformed Origin header now returns 403 (`src/server.js`).
+- Fixed: `npm run check:claude` compares line endings safely (review F-2); an unknown CLI option exits 2 with a fixed message (review F-3).
+- Fixed: `npm run deploy:local` failed on Windows Git Bash because GNU tar read `C:` as a remote host; tar paths are now relative (`scripts/tar-args.mjs`, `scripts/deploy-local.mjs`).
+- Changed: `scripts/sync-claude.mjs` writes LF line endings.
+- Tests: 66 unit/integration and 11 browser tests pass. SDLC artefacts for SUP-46 added in `docs/`.
+
 ### Added
 - Not Found summary badge in the console header (`data-testid="not-found-badge"`): `0 fields`, `1 field` or `N fields Not Found`, counted from the `notFound` arrays of `GET /api/endpoints`; `Not Found count unavailable` when the endpoints cannot be read.
 - Five Gherkin scenarios and five Playwright tests for the badge (11 Playwright tests in total).

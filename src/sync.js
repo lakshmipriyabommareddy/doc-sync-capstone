@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SyncError } from './errors.js';
 import { repositoryRoot, resolveWithinRoot } from './paths.js';
+import { lineContainsSecret } from './quality.js';
 import { displayValue, NOT_FOUND } from './redact.js';
 
 export const REQUIRED_FIELDS = ['method', 'path', 'summary', 'auth', 'owner'];
@@ -76,6 +77,9 @@ export function syncDocs(sourcePath = 'sources/billing-api.json', outputPath = '
     throw new SyncError('Destination must be a file');
   }
   const content = render(endpoints);
+  if (content.split(/\r?\n/).some(lineContainsSecret)) {
+    throw new SyncError(`Rendered document contains a secret pattern: ${path.basename(output)}`);
+  }
   fs.mkdirSync(path.dirname(output), { recursive: true });
   const temporary = `${output}.${process.pid}.${Date.now()}.tmp`;
   try {

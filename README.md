@@ -17,7 +17,7 @@ Requires Node.js 22.5 or newer.
 ```bash
 npm run sync                  # generate docs/API.md
 npm start                     # console on http://127.0.0.1:3000
-npm test                      # 53 unit and integration tests
+npm test                      # 66 unit and integration tests
 npx playwright install chromium && npm install && npm run test:e2e
 npm run build                 # tests + dist/agentic-sdlc-doc-sync-1.0.0.tgz
 npm run deploy:local          # extract to .deploy/ and serve with a health check

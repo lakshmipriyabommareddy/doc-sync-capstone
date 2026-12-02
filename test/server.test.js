@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test, { after, before } from 'node:test';
 import { createApp } from '../src/server.js';
@@ -129,4 +130,40 @@ test('review F2: a hand-written document is never overwritten', async () => {
   assert.equal(fs.readFileSync(mine, 'utf8'), '# My requirements\n');
   assert.equal((await post(JSON.stringify({ out: 'docs/copy.md' }))).status, 200);
   assert.equal((await post(JSON.stringify({ out: 'docs/copy.md' }))).status, 200);
+});
+
+test('DR-11: a malformed Origin is refused with 403 and nothing is written', async () => {
+  const target = path.join(root, 'docs', 'origin-check.md');
+  const response = await post(JSON.stringify({ out: 'docs/origin-check.md' }), { Origin: 'null' });
+  assert.equal(response.status, 403);
+  assert.equal(fs.existsSync(target), false);
+});
+
+test('DR-8: a valid JSON body over the 4096 byte cap is refused as too large', async () => {
+  const body = JSON.stringify({ out: 'docs/' + 'a'.repeat(5000) + '.md' });
+  assert.ok(Buffer.byteLength(body) > 4096);
+  const response = await post(body);
+  assert.equal(response.status, 400);
+  assert.match((await response.json()).error, /Request body is too large/);
+});
+
+test('DR-8: a sibling file next to the web directory is not served through an encoded parent path', async () => {
+  const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'docsync-web-'));
+  const webDir = path.join(parent, 'web');
+  fs.mkdirSync(webDir);
+  fs.writeFileSync(path.join(webDir, 'index.html'), '<p>ok</p>');
+  fs.writeFileSync(path.join(parent, 'web-secret.html'), '<p>outside</p>');
+  const isolated = await createApp({ root, webDir, dbPath: path.join(parent, 'history.db') });
+  const isolatedPort = await isolated.listen(0);
+  try {
+    const inside = await fetch(`http://127.0.0.1:${isolatedPort}/`);
+    assert.equal(inside.status, 200);
+    for (const bad of ['/%2e%2e/web-secret.html', '/..%2fweb-secret.html', '/..%5cweb-secret.html']) {
+      const response = await fetch(`http://127.0.0.1:${isolatedPort}${bad}`);
+      assert.equal(response.status, 404, bad);
+    }
+  } finally {
+    await isolated.close();
+    fs.rmSync(parent, { recursive: true, force: true });
+  }
 });

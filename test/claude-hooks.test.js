@@ -58,3 +58,11 @@ test('PostToolUse appends an audit line in the project folder', () => {
   assert.equal(entry.event, 'PostToolUse');
   assert.equal(entry.tool, 'Bash');
 });
+
+test('DR-5: the short force flag on a push is denied and a normal push is allowed', () => {
+  const push = ['git', 'push'].join(' ');
+  const shortFlag = ['-', 'f'].join('');
+  assert.equal(decision(pre('Bash', { command: `${push} ${shortFlag} origin main` })), 'deny');
+  assert.equal(decision(pre('Bash', { command: `${push} origin ${shortFlag}` })), 'deny');
+  assert.deepEqual(pre('Bash', { command: `${push} origin cursor/x-5bf6` }), {});
+});
