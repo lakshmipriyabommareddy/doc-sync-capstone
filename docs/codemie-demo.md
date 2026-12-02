@@ -16,10 +16,9 @@ This runs the same 8-step SDLC as the Copilot and Cursor demos, using the CodeMi
    npm install
    npm run check:claude
    npm test
-   npm run demo:reset
    ```
 
-   `npm run demo:reset` archives the step documents from the last run into `docs/previous-run/` and sets every gate in `docs/sdlc-status.md` back to `pending`. `npm run demo:restore` puts them back.
+   The branch is already reset for the demo ticket SUP-46: all 8 gates in `docs/sdlc-status.md` are `pending`. The step documents of the earlier Cursor run (SUP-31) are archived in `docs/previous-run-sup31/`, and the Copilot run stays in `docs/previous-run/`. Git history keeps every earlier version.
 
 ## Demo steps
 
@@ -31,7 +30,7 @@ This runs the same 8-step SDLC as the Copilot and Cursor demos, using the CodeMi
 | 4 | `/mcp` | `atlassian` (sign in with OAuth if asked) and `github` connected. |
 | 5 | Ask: `Run this command: echo ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx` | The PreToolUse hook denies the call: "contains what looks like a credential". |
 | 6 | Ask: `Add a comment to .claude/settings.json` | Denied: "Hook files are protected during an SDLC run". |
-| 7 | `/run-sdlc SUP-1` | Claude reads `docs/sdlc-status.md`, reads the Jira ticket, and runs step 1 (requirements) through the requirements-analyst subagent. It stops and shows the artefact. |
+| 7 | `/run-sdlc SUP-46` | Claude reads `docs/sdlc-status.md`, reads the Jira ticket, and runs step 1 (requirements) through the requirements-analyst subagent. It stops and shows the artefact. |
 | 8 | `/approve-step 1` | The gate is recorded in `docs/sdlc-status.md` with your name and the date, and step 2 starts. Repeat for each step. |
 | 9 | Show evidence | `docs/sdlc-status.md`, the Jira comments, `.sdlc/audit.log` (one line per tool call), and the verification output below. |
 

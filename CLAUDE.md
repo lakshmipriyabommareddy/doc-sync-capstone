@@ -9,7 +9,7 @@ This repository generates `docs/API.md` from `sources/billing-api.json` and serv
 ## Running the SDLC
 
 - Start a session with `codemie-claude` (CodeMie CLI) or `claude` in this folder.
-- Run `/run-sdlc SUP-1` to start or resume the pipeline for a Jira ticket. Use `/approve-step 2` after you have reviewed step 2.
+- Run `/run-sdlc SUP-46` (the CodeMie demo ticket) to start or resume the pipeline for a Jira ticket. Use `/approve-step 2` after you have reviewed step 2.
 - Each step is run by a subagent in `.claude/agents/`. Skills are in `.claude/skills/`. Both are generated from `.github/agents/` and `.github/skills/`, so edit the Copilot source and run `npm run sync:claude`.
 - Human gates are recorded only by the person in `docs/sdlc-status.md`. The agent never approves a step.
 

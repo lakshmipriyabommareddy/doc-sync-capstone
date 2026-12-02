@@ -48,7 +48,7 @@ npm run stop:local
 
 1. Install CodeMie CLI, run `codemie setup` (profile `work-coding`, model `claude-sonnet-4-6`) and `codemie install claude --supported`.
 2. From this folder, run `codemie-claude`. The project memory is in `CLAUDE.md`; the subagents, skills and slash commands are in `.claude/`.
-3. Run `/run-sdlc SUP-1`, and approve each step with `/approve-step <n>`.
+3. Run `/run-sdlc SUP-46` (the CodeMie demo ticket), and approve each step with `/approve-step <n>`.
 4. Hooks in `.claude/settings.json` apply the same guards as the Copilot hooks. After editing `.github/agents/` or `.github/skills/`, run `npm run sync:claude`.
 
 Step-by-step demo: `docs/codemie-demo.md`.
