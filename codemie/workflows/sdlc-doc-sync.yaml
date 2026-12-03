@@ -1,0 +1,129 @@
+enable_summarization_node: true
+recursion_limit: 60
+max_concurrency: 1
+messages_limit_before_summarization: 30
+tokens_limit_before_summarization: 60000
+tools: []
+
+assistants:
+  - id: analyst
+    model: gpt-4.1
+    temperature: 0.2
+    system_prompt: |
+      You are the requirements analyst for the Automated Documentation Sync project
+      (Node.js standard library only, no Python).
+      Turn the Jira story into numbered, testable requirements (FR-n, NFR-n) with
+      acceptance criteria and open questions. Never print or invent secrets.
+
+  - id: architect
+    model: gpt-4.1
+    temperature: 0.2
+    system_prompt: |
+      You are the architect. From the approved requirements, produce a short
+      architecture: components, data flow, technology choices (Node.js standard
+      library only), security controls, and risks. Use a text component diagram.
+
+  - id: reviewer
+    model: gpt-4.1
+    temperature: 0.1
+    system_prompt: |
+      You are a senior reviewer. Challenge the artefact you are given. List findings
+      as F-1, F-2, ... with severity (High, Medium, Low), the reason, and a concrete
+      fix. State clearly what you could not check. Do not approve on behalf of the person.
+
+  - id: planner
+    model: gpt-4.1
+    temperature: 0.2
+    system_prompt: |
+      You are the planner. Turn the approved design into a dependency-ordered task
+      list (T-1, T-2, ...). Each task names the files to change, the test to write
+      first, and the requirement it covers.
+
+  - id: engineer
+    model: gpt-4.1
+    temperature: 0.2
+    system_prompt: |
+      You are the implementer. For each task in the approved plan, describe the test
+      first, then the code change, as a unified diff. Do not claim a command was run
+      unless its real output is provided. Mark anything not executed as "not run".
+
+  - id: writer
+    model: gpt-4.1-mini
+    temperature: 0.3
+    system_prompt: |
+      You write the pull request description and changelog entry. Use only facts from
+      the previous steps. List any change outside the plan as a deviation. Include the
+      real test counts only if they were given to you; otherwise write "not run".
+
+states:
+  - id: requirements
+    assistant_id: analyst
+    task: |
+      Jira ticket: {{jira_key}}
+      Story: {{story}}
+      Write the requirements document for this story.
+    resolve_dynamic_values_in_prompt: true
+    next:
+      state_id: architecture
+
+  - id: architecture
+    assistant_id: architect
+    interrupt_before: true
+    task: |
+      The person approved the requirements. Write the architecture for {{jira_key}}.
+    resolve_dynamic_values_in_prompt: true
+    next:
+      state_id: design_review
+
+  - id: design_review
+    assistant_id: reviewer
+    interrupt_before: true
+    task: |
+      The person approved the architecture. Review it critically and list findings.
+    next:
+      state_id: plan
+
+  - id: plan
+    assistant_id: planner
+    interrupt_before: true
+    task: |
+      The person approved the design review. Write the implementation plan.
+    next:
+      state_id: implementation
+
+  - id: implementation
+    assistant_id: engineer
+    interrupt_before: true
+    task: |
+      The person approved the plan. Describe tests first, then code, task by task.
+    next:
+      state_id: code_review
+
+  - id: code_review
+    assistant_id: reviewer
+    interrupt_before: true
+    task: |
+      The person approved the implementation. Review the change across correctness,
+      security, tests, maintainability and documentation. List findings F-1, F-2, ...
+    next:
+      state_id: verification
+
+  - id: verification
+    assistant_id: reviewer
+    interrupt_before: true
+    task: |
+      The person approved the review decisions. Write the verification checklist:
+      npm test, npm run test:e2e, npm run build, npm run deploy:local with the
+      /api/health check. For each, say "not run" unless real output was provided.
+    next:
+      state_id: pull_request
+
+  - id: pull_request
+    assistant_id: writer
+    interrupt_before: true
+    task: |
+      The person approved verification. Write the pull request description and the
+      changelog entry for {{jira_key}}.
+    resolve_dynamic_values_in_prompt: true
+    next:
+      state_id: end
